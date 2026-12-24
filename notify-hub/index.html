@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notify Hub: push failed, the message didn’t</title>
+<meta name="description" content="One API call from your app. Notify Hub tries push, WhatsApp, SMS and email in turn.">
+<meta name="theme-color" content="#2f5bea">
+<link rel="canonical" href="https://shaarhq.com/notify-hub/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Push failed. The message didn’t.">
+<meta property="og:description" content="One API call from your app. Notify Hub tries the next channel for you.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shaarhq.com/notify-hub/">
+<meta property="og:image" content="https://shaarhq.com/notify-hub/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#2f5bea;color:#fff;font:500 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:48px clamp(20px,4.4vw,52px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:44px;min-height:min(100vh,760px)}
+.lead{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.875rem;font-weight:700;letter-spacing:-.4px}
+h1{margin:0;font-size:clamp(3.1rem,8.2vw,6.125rem);line-height:.94;font-weight:800;letter-spacing:-.036em}
+h1 em{font-style:normal;color:#ffd84d}
+.lead p{margin:0;font-size:1.5625rem;line-height:1.25;max-width:500px}
+.route{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.route>li{border-radius:20px;padding:18px 22px;background:#2348c6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row b{font-size:1.75rem;line-height:1.2;font-weight:700}
+.route .failed{background:none;border:3px dashed #b9c8fb}
+.failed b{text-decoration:line-through;text-decoration-thickness:3px}
+.route .sent{background:#fff;color:#151a24;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.read{display:flex;align-items:center;gap:8px;font-weight:700;color:#2f5bea}
+.msg,.reply{margin:0;font-size:1.5rem;line-height:1.22;max-width:300px}
+.msg{align-self:flex-start;background:#e8eeff;border-radius:4px 18px 18px 18px;padding:14px 18px}
+.reply{align-self:flex-end;background:#ffd84d;border-radius:18px 4px 18px 18px;padding:12px 18px}
+.more{background:#fff;color:#151a24}
+.more .wrap{padding-block:72px}
+.more p{margin:0;max-width:34em;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.4}
+.more p+p{margin-top:1em}
+footer a{color:#fff}
+a:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.lead p{font-size:1.375rem}}
+@media (max-width:420px){.row b{font-size:1.5rem}.row{font-size:1.0625rem}.msg,.reply{font-size:1.25rem}}
+</style>
+</head>
+<body>
+<main>
+<section class="wrap hero">
+<div class="lead">
+<div class="brand"><svg width="36" height="36" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 22h10M18 22 34 9M18 22h18M18 22l16 13"/><circle cx="18" cy="22" r="5" fill="#ffd84d" stroke="none"/></svg>Notify Hub</div>
+<h1>Push failed.<br>The message<br><em>didn’t.</em></h1>
+<p>One API call from your app. Notify Hub tries the next channel for you.</p>
+</div>
+<ol class="route" aria-label="Example: one message, tried channel by channel">
+<li class="failed row"><b>Push</b><span>App was uninstalled</span></li>
+<li class="sent">
+<div class="row"><b>WhatsApp</b><span class="read"><svg width="32" height="22" viewBox="0 0 32 22" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12l6 6L20 4M14 17l1 1L29 4"/></svg>Read</span></div>
+<p class="msg">Water is off tomorrow, 9:00 to 12:00.</p>
+<p class="reply">Got it, thanks!</p>
+</li>
+<li class="row"><b>SMS</b><span>Not needed</span></li>
+<li class="row"><b>Email</b><span>Not needed</span></li>
+</ol>
+</section>
+<section class="more">
+<div class="wrap">
+<p>Notify Hub sends through push, WhatsApp, SMS and email. If one channel fails, it tries the next.</p>
+<p>It respects each person’s preferred channel, consent and quiet hours, passes replies back to your app, and keeps an audit log of every message.</p>
+</div>
+</section>
+</main>
+<footer class="wrap"><a href="https://shaarhq.com/">shaarhq.com</a></footer>
+</body>
+</html>

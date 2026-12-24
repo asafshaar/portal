@@ -6,6 +6,7 @@ A gate that opens onto the shaarhq.com logo. Static files, served by GitHub Page
 - `gate.js`: built file, do not edit
 - `src/gate.js`: the scene (Three.js)
 - `logo.svg`, `logo-light.svg`, `favicon.svg`: the logo
+- `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
 
 To change the gate, edit `src/gate.js`, then run `npm install` and `npm run build`.
 
