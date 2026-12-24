@@ -17,6 +17,7 @@
 <style>
 @font-face{font-family:"Bricolage Grotesque";src:url(bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
 *{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:#2f5bea;color:#fff;font:500 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
 .wrap{max-width:1200px;margin:0 auto;padding:48px clamp(20px,4.4vw,52px)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:44px;min-height:min(100vh,760px)}
@@ -40,8 +41,27 @@ h1 em{font-style:normal;color:#ffd84d}
 .more .wrap{padding-block:72px}
 .more p{margin:0;max-width:34em;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.4}
 .more p+p{margin-top:1em}
+.pitch{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.button{display:inline-block;border:0;border-radius:999px;background:#ffd84d;color:#151a24;padding:15px 28px;font:700 1.375rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.button:hover{background:#ffe27a}
+.button:disabled{opacity:.7;cursor:default}
+.ask{padding-block:72px 40px}
+h2{margin:0;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+.intro{margin:16px 0 32px;font-size:1.5rem;line-height:1.25}
+form{display:grid;gap:20px;max-width:600px;justify-items:start}
+form[hidden]{display:none}
+.field{display:grid;gap:8px;width:100%}
+label{font-size:1.125rem;font-weight:700}
+input,textarea{width:100%;border:0;border-radius:14px;padding:14px 16px;background:#fff;color:#151a24;font:inherit;line-height:1.3}
+textarea{resize:vertical}
+.trap{position:absolute;left:-9999px}
+.error{margin:0;color:#ffd84d;font-weight:700}
+.error:empty{display:none}
+.note{margin:0;font-size:1.0625rem}
+#thanks{display:none;margin:0;font-size:1.75rem;line-height:1.25;font-weight:700;color:#ffd84d;outline:0}
+#thanks:target{display:block}
 footer a{color:#fff}
-a:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
 @media (max-width:1179px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.route{max-width:600px}.lead p{font-size:1.375rem}}
 @media (max-width:420px){.row b{font-size:1.5rem}.row{font-size:1.0625rem}.msg,.reply{font-size:1.25rem}}
 </style>
@@ -52,7 +72,10 @@ a:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
 <div class="lead">
 <div class="brand"><svg width="36" height="36" viewBox="0 0 44 44" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M8 22h10M18 22 34 9M18 22h18M18 22l16 13"/><circle cx="18" cy="22" r="5" fill="#ffd84d" stroke="none"/></svg>Notify Hub</div>
 <h1>Push failed.<br>The message<br><em>didn’t.</em></h1>
+<div class="pitch">
 <p>One API call from your app. Notify Hub tries the next channel for you.</p>
+<a class="button" href="#details">Get more details</a>
+</div>
 </div>
 <ol class="route" aria-label="Example: one message, tried channel by channel">
 <li class="failed row"><b>Push</b><span>App was uninstalled</span></li>
@@ -71,7 +94,45 @@ a:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
 <p>It respects each person’s preferred channel, consent and quiet hours, passes replies back to your app, and keeps an audit log of every message.</p>
 </div>
 </section>
+<section class="wrap ask" id="details">
+<h2>Want to know more?</h2>
+<p class="intro">Leave your details and we’ll get back to you.</p>
+<form id="form" action="https://notifyhub.shaarhq.com/details" method="post">
+<div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+<div class="field"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+<div class="field"><label for="message">What are you building? (optional)</label><textarea id="message" name="message" rows="4" maxlength="2000"></textarea></div>
+<div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="error" id="error" role="alert"></p>
+<button class="button" type="submit">Send my details</button>
+<p class="note">We use your details only to answer you about Notify Hub.</p>
+</form>
+<p id="thanks" tabindex="-1">Thanks, we got your details. We’ll be in touch.</p>
+</section>
 </main>
 <footer class="wrap"><a href="https://shaarhq.com/">shaarhq.com</a></footer>
+<script>
+const form = document.getElementById("form"), error = document.getElementById("error"), button = form.querySelector("button");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  error.textContent = "";
+  button.disabled = true;
+  button.textContent = "Sending…";
+  try {
+    const res = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)), headers: { Accept: "application/json" } });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    form.hidden = true;
+    const thanks = document.getElementById("thanks");
+    thanks.style.display = "block";
+    thanks.focus();
+  } catch (err) {
+    error.textContent = err instanceof TypeError || err instanceof SyntaxError || !err.message
+      ? "We couldn’t send your details. Check your connection and try again." : err.message;
+  }
+  button.disabled = false;
+  button.textContent = "Send my details";
+});
+</script>
 </body>
 </html>
