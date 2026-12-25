@@ -1,6 +1,6 @@
 # shaarhq.com
 
-A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are three islands for things already built. Static files, served by GitHub Pages from the root of `main`.
+A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are four islands for things already built. Static files, served by GitHub Pages from the root of `main`.
 
 - `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island

@@ -81,6 +81,44 @@ def studio():
         box((w,.42,.12),mat(c,.6),(1.1-.02*i,-.55,.08+.125*i),(0,0,.2-.25*i),bevel=.03); box((w-.03,.4,.08),mat('#fff8ec'),(1.115-.02*i,-.565,.08+.125*i),(0,0,.2-.25*i),bevel=.01)
     shroom(-1.45,-.35,.9,'#b79af0'); stone(-.95,-.9,.1,4)
     sprinkle(8,12,1.95,1.45,[(-.1,-.1,1.15),(1.18,.42,.3),(-1.28,.5,.2),(1.1,-.5,.45),(-1.45,-.35,.25)])
+def exbook():
+    island(6,2.05,1.6,'#a9dfb4')
+    W=mat('#fff8ec',.8); D=mat('#123a4c',.4); G=mat('#14a394',.45); L=mat('#7aa3b5')
+    def under(before,loc,rot,s=1):
+        objs=[o for o in bpy.data.objects if o not in before]
+        e=bpy.data.objects.new('e',None); bpy.context.scene.collection.objects.link(e)
+        for o in objs: o.parent=e
+        e.location=loc; e.rotation_euler=rot; e.scale=(s,)*3
+    # giant phone, its screen framing a page
+    b=set(bpy.data.objects)
+    box((1.3,.17,2.45),D,(0,0,1.22),bevel=.08); box((1.16,.03,2.29),mat('#bfe6f2',.35,.25),(0,-.08,1.22),bevel=.012)
+    box((.3,.02,.07),D,(0,-.1,2.27),bevel=.008)
+    box((.8,.02,1.16),W,(0,-.1,1.36),bevel=.006)
+    for i in range(7): w=.58 if i%3<2 else .38; box((w,.012,.032),L,(.29-w/2,-.114,1.8-.145*i),bevel=.004)
+    for sx in(-1,1):
+        for sz in(-1,1):
+            x,z=sx*.48,1.36+sz*.68; box((.22,.03,.05),G,(x-sx*.085,-.115,z),bevel=.012); box((.05,.03,.22),G,(x,-.115,z-sz*.085),bevel=.012)
+    cyl(.13,.13,.03,mat('#fffaf3',.4,.3),(0,-.105,.36),(math.pi/2,0,0),bevel=.008)
+    under(b,(-.22,.3,.02),(-.13,0,.14))
+    # open book lying in front of it
+    b=set(bpy.data.objects)
+    box((1.36,.86,.05),mat('#f7758d',.5),(0,0,.025),bevel=.02)
+    f=lambda t:.07+.13*math.sin(math.pi*min(1,t*1.15))**.8*(1-t*.55); N=16
+    for s in(-1,1):
+        bm=bmesh.new(); R=[[bm.verts.new((s*i/N*.62,y*.39,z(i/N))) for i in range(N+1)] for y in(-1,1) for z in(f,lambda t:.04)]
+        for i in range(N):
+            for p,q in((0,2),(2,3),(3,1),(1,0)): bm.faces.new((R[p][i],R[p][i+1],R[q][i+1],R[q][i]))
+        for i in(0,N): bm.faces.new((R[0][i],R[1][i],R[3][i],R[2][i]))
+        bmesh.ops.recalc_face_normals(bm,faces=bm.faces); mesh(bm,W,smooth=False)
+        for i in range(5):
+            a,c=(.1,.54) if i%3 else (.1,.42); tube([(s*(a+(c-a)*k/6),.27-i*.13,f((a+(c-a)*k/6)/.62)+.01) for k in range(7)],.011,L)
+    under(b,(.5,-.82,.1),(.3,0,.1),1.02)
+    # the finished pages, in one neat stack
+    for i in range(7): box((.62,.8,.035),W if i%2 else mat('#f1e4d2',.8),(1.3,.28,.09+.04*i),(0,0,-.2),bevel=.006)
+    # pages drifting from the phone to the stack
+    for x,y,z,r in((.82,.2,2.35,(1.0,.3,.2)),(1.2,.25,1.75,(.8,-.25,-.3)),(1.42,.3,1.12,(.5,.2,.1))): box((.36,.46,.014),W,(x,y,z),r,bevel=.004)
+    tree(-1.4,.35,1.0,'#ffb65c',seed=5); shroom(-1.05,-.65,1.0); shroom(-.82,-.8,.65,'#b79af0'); stone(-1.4,-.4,.1,4)
+    sprinkle(9,12,1.95,1.45,[(-.2,.3,.8),(.5,-.8,.85),(1.3,.28,.6),(-1.4,.35,.2),(-.95,-.7,.3)])
 def wish(st):
     island(7,2.05,1.6,'#aee3b0')
     gate(0,.05,1.22,mat('#14a394',.42),mat('#3fd6b4',.5,.6))
