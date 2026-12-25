@@ -1,1 +1,3 @@
 node_modules
+art/build/
+__pycache__/

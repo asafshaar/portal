@@ -1,14 +1,16 @@
 # shaarhq.com
 
-A gate that opens onto the shaarhq.com logo. Static files, served by GitHub Pages from the root of `main`.
+A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are three islands for things already built. Static files, served by GitHub Pages from the root of `main`.
 
-- `index.html`: the page, with the logo inline as a fallback when WebGL is missing
-- `gate.js`: built file, do not edit
-- `src/gate.js`: the scene (Three.js)
+- `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
+- `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
+- `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
 - `logo.svg`, `logo-light.svg`, `favicon.svg`: the logo
 - `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
-- `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the page and saves the contact form in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
+- `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves both forms (the wish on the home page and the Notify Hub contact form) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
 
-To change the gate, edit `src/gate.js`, then run `npm install` and `npm run build`.
+To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list.
 
-The wordmark is outlined from Rubik Medium (SIL Open Font License).
+The earlier gate page is in the history, at commit `66d0d31`.
+
+Fonts: Caprasimo and Rubik (SIL Open Font License, see `dream/OFL.txt`).
