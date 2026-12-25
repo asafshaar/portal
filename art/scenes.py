@@ -82,8 +82,8 @@ def studio():
     shroom(-1.45,-.35,.9,'#b79af0'); stone(-.95,-.9,.1,4)
     sprinkle(8,12,1.95,1.45,[(-.1,-.1,1.15),(1.18,.42,.3),(-1.28,.5,.2),(1.1,-.5,.45),(-1.45,-.35,.25)])
 def wish(st):
-    island(7,2.05,1.6,'#aee3b0'); G=mat('#ffc24a',.28,0,0,.55)
-    gate(0,.05,1.32,G); 
+    island(7,2.05,1.6,'#aee3b0')
+    gate(0,.05,1.22,mat('#14a394',.42),mat('#3fd6b4',.5,.6))
     stone(1.2,-.5,.12,3); stone(1.38,-.42,.08,6); stone(-1.3,.3,.1,8)
     if st>=1:
         for i,(x,y) in enumerate(((-.8,-.38),(.78,-.45),(-.85,-.1),(.8,-.12),(-.35,-.75),(.3,-.95),(-1.2,-.5),(1.05,-.85))): flower(x,y,['#ff8fa3','#fff1df','#ffb65c','#b79af0'][i%4],1.1)
@@ -94,7 +94,7 @@ def wish(st):
     if st>=4:
         # cottage
         x,y=1.12,.4
-        cyl(.42,.46,.62,mat('#fff4e6',.7),(x,y,.31),bevel=.03); cyl(.66,.02,.72,mat('#3fa39a',.7),(x,y,.96),bevel=.03); box((.2,.08,.34),mat('#c98a5e'),(x-.06,y-.42,.2),bevel=.06); ball(.075,mat('#ffdf7a',.4,1.8),(x+.2,y-.38,.4),(1,.5,1)); box((.12,.12,.3),mat('#e58a5f'),(x+.26,y+.02,1.05),bevel=.02)
+        cyl(.42,.46,.62,mat('#fff4e6',.7),(x,y,.31),bevel=.03); cyl(.66,.02,.72,mat('#a48bea',.7),(x,y,.96),bevel=.03); box((.2,.08,.34),mat('#c98a5e'),(x-.06,y-.42,.2),bevel=.06); ball(.075,mat('#ffdf7a',.4,1.8),(x+.2,y-.38,.4),(1,.5,1)); box((.12,.12,.3),mat('#e58a5f'),(x+.26,y+.02,1.05),bevel=.02)
         for i,(dx,dz,r) in enumerate(((.28,1.32,.07),(.34,1.47,.095),(.3,1.66,.12))): ball(r,mat('#ffffff',.9),(x+dx,y,dz),lump=.15,seed=i,sub=3)
     if st>=5:
         # stairs spiralling up behind the gate to a small cloud

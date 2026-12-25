@@ -102,12 +102,14 @@ def sprinkle(seed,n,rx,ry,avoid=()):
         a=r.uniform(0,7); d=math.sqrt(r.random())*.82; x,y=math.cos(a)*rx*d,math.sin(a)*ry*d
         if any((x-u)**2+(y-v)**2<w*w for u,v,w in avoid): continue
         flower(x,y,r.choice(cs),r.uniform(.75,1.05)); k+=1
-def gate(x,y,s,m,z=0,depth=.12,open_=0):
-    """The shaarhq mark, as a standing gate."""
-    P=[]; a=math.radians(66)
-    for side in(-1,1):
-        p=[(50,92.5),(7.5,92.5)]+[(50-42.5*math.cos(a*i/24),48-42.5*math.sin(a*i/24)) for i in range(25)]+[(50-29.5*math.cos(a*i/24),48-29.5*math.sin(a*i/24)) for i in range(24,-1,-1)]+[(20.5,79.5),(43.5,79.5),(43.5,40),(50,40)]
-        bm=bmesh.new(); vs=[bm.verts.new((side*(50-u)/100*s,0,(92.5-v)/100*s)) for u,v in p]; f=bm.faces.new(vs)
-        r=bmesh.ops.extrude_face_region(bm,geom=[f]); bmesh.ops.translate(bm,vec=(0,depth*s,0),verts=[v for v in r['geom'] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
-        mesh(bm,m,(x,y,z),bevel=.012*s,smooth=False)
+def arch(x,y,z,r,hole,h,d,m,bevel=.03):
+    """An arch standing on z: outer radius r, h high in all. hole is the inner radius, 0 for a solid door."""
+    c=h-r; N=48; ring=lambda q:[(q*math.cos(math.pi*i/N),c+q*math.sin(math.pi*i/N)) for i in range(N+1)]
+    p=[(r,0)]+ring(r)+[(-r,0)]+([(-hole,0)]+ring(hole)[::-1]+[(hole,0)] if hole else [])
+    bm=bmesh.new(); f=bm.faces.new([bm.verts.new((u,-d/2,v)) for u,v in p])
+    e=bmesh.ops.extrude_face_region(bm,geom=[f]); bmesh.ops.translate(bm,vec=(0,d,0),verts=[v for v in e['geom'] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    return mesh(bm,m,(x,y,z),bevel=bevel)
+def gate(x,y,w,wall,door,z=0,depth=.24):
+    """The shaarhq logo as a standing gate, w wide: walls 40, gaps 22 and a door 36, out of 160 (see logo.svg)."""
+    u=w/160; arch(x,y,z,80*u,40*u,160*u,depth,wall,.035); return arch(x,y,z,18*u,0,76*u,depth*.6,door,.025)
 def render(path): bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)

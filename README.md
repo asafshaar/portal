@@ -5,7 +5,7 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
 - `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
-- `logo.svg`, `logo-light.svg`, `favicon.svg`: the logo
+- `logo.svg`, `logo-light.svg` (for dark backgrounds), `favicon.svg`, `apple-touch-icon.png`: the logo, a gate with a small glowing door (שער). The gate on the island is the same shape, `gate()` in `art/lib.py`
 - `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
 - `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves both forms (the wish on the home page and the Notify Hub contact form) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
 
