@@ -7,7 +7,7 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow fonttools brotli`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
 - `logo.svg`, `logo-light.svg` (for dark backgrounds), `favicon.svg`, `apple-touch-icon.png`: the logo, a gate with a small glowing door (שער). The gate on the island is the same shape, `gate()` in `art/lib.py`
 - `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
-- `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves both forms (the wish on the home page and the Notify Hub contact form) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
+- `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves three forms (the wish on the home page, the Notify Hub contact form and the wishes from The time cube) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
 
 To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places five islands as three and two; adjust the `.isles` columns in `index.html` when the number changes.
 
