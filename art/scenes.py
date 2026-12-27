@@ -1,4 +1,9 @@
 from lib import *
+def rubik():
+    """The page's own font at weight 800, as a file Blender can read."""
+    from fontTools.ttLib import TTFont; from fontTools.varLib.instancer import instantiateVariableFont
+    import os
+    p=os.path.abspath('art/build/rubik.ttf'); f=instantiateVariableFont(TTFont('dream/rubik.woff2'),{'wght':800}); f.flavor=None; f.save(p); return bpy.data.fonts.load(p)
 def plane(x,y,z,rot,s,c):
     bm=bmesh.new(); v=[bm.verts.new(p) for p in((0,.55,0),(-.36,-.4,.08),(-.05,-.4,.03),(0,-.4,-.17),(.05,-.4,.03),(.36,-.4,.08))]
     for f in((0,1,2),(0,2,3),(0,3,4),(0,4,5)): bm.faces.new([v[i] for i in f])
@@ -119,6 +124,29 @@ def exbook():
     for x,y,z,r in((.82,.2,2.35,(1.0,.3,.2)),(1.2,.25,1.75,(.8,-.25,-.3)),(1.42,.3,1.12,(.5,.2,.1))): box((.36,.46,.014),W,(x,y,z),r,bevel=.004)
     tree(-1.4,.35,1.0,'#ffb65c',seed=5); shroom(-1.05,-.65,1.0); shroom(-.82,-.8,.65,'#b79af0'); stone(-1.4,-.4,.1,4)
     sprinkle(9,12,1.95,1.45,[(-.2,.3,.8),(.5,-.8,.85),(1.3,.28,.6),(-1.4,.35,.2),(-.95,-.7,.3)])
+def timecube():
+    island(5,2.05,1.6,'#a8e0b8')
+    font=rubik()
+    def num(t,size,m,loc,rot):
+        c=bpy.data.curves.new('n','FONT'); c.body=t; c.font=font; c.size=size; c.align_x='CENTER'; c.align_y='CENTER'; c.extrude=.012; c.bevel_depth=.004
+        o=bpy.data.objects.new('n',c); bpy.context.scene.collection.objects.link(o); c.materials.append(m); o.location=loc; o.rotation_euler=rot
+    def under(before,loc,rot):
+        objs=[o for o in bpy.data.objects if o not in before]
+        e=bpy.data.objects.new('e',None); bpy.context.scene.collection.objects.link(e)
+        for o in objs: o.parent=e
+        e.location=loc; e.rotation_mode='ZXY'; e.rotation_euler=rot
+    q=math.pi/2
+    # the timer cube, resting on a small cloud
+    b=set(bpy.data.objects); a=1.62; h=a/2
+    box((a,a,a),mat('#f3eee8',.45),(0,0,0),bevel=.13)
+    num('15',1.02,mat('#2f6690',.5),(0,-h,-.01),(q,0,0)); num('30',1.02,mat('#a04a26',.5),(h,0,-.01),(q,0,q)); num('45',1.02,mat('#6350a8',.5),(0,0,h),(0,0,0))
+    under(b,(-.02,.12,1.42),(.2,0,-.56))
+    for i,(x,y,r) in enumerate(((-.95,.0,.3),(-.55,-.42,.36),(0,-.6,.38),(.5,-.42,.36),(.92,.02,.3),(-.3,.3,.45),(.45,.4,.42))): ball(r,mat('#ffffff',.95,0,.2),(x,y,.2),(1.15,1,.8),.12,i)
+    # the other three times, drifting up like the pages of the other islands
+    for t,c,x,y,z,r in(('5','#ffcf5c',1.32,.1,1.5,(-.1,.18,.12)),('10','#ff9fb2',1.66,.1,2.08,(-.05,-.16,-.1)),('60','#5fcfa8',1.2,.2,2.68,(-.12,.12,.08))):
+        b=set(bpy.data.objects); box((.46,.12,.46),mat(c,.5),(0,0,0),bevel=.05); num(t,.27,mat('#123a4c',.5),(0,-.06,0),(q,0,0)); under(b,(x,y,z),r)
+    tree(-1.42,.35,1.15,'#b79af0',seed=6); shroom(1.4,-.5,1.0,'#ffb65c'); shroom(1.6,-.33,.65); stone(-1.15,-.75,.12,4); stone(-.98,-.88,.07,2)
+    sprinkle(11,12,1.95,1.45,[(0,0,1.15),(-1.42,.35,.2),(1.45,-.45,.32),(-1.1,-.8,.25)])
 def wish(st):
     island(7,2.05,1.6,'#aee3b0')
     gate(0,.05,1.22,mat('#14a394',.42),mat('#3fd6b4',.5,.6))
