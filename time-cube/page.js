@@ -38,6 +38,21 @@ document.querySelectorAll('.scene').forEach(make);
 const awake=[...document.querySelectorAll('.cube[data-mood=awake]')];
 setInterval(()=>{if(!document.hidden)blink(awake[Math.floor(Math.random()*awake.length)])},1800);
 
+/* Every cube on the page looks at the mouse, or at a finger on the screen. */
+let spot=null;
+const aim=(c,x,y)=>{c.style.setProperty('--gx',x.toFixed(2));c.style.setProperty('--gy',y.toFixed(2))},cubes=[...document.querySelectorAll('.cube:not([data-mood=nap])')];
+const rest=()=>{spot=null;cubes.forEach(c=>aim(c,0,0))};
+addEventListener('pointermove',e=>{
+  if(calm.matches)return;
+  if(!spot)requestAnimationFrame(()=>{
+    if(!spot)return;const [x,y]=spot;spot=null;
+    for(const [c,r] of cubes.map(c=>[c,c.parentNode.getBoundingClientRect()])){if(r.bottom<0||r.top>innerHeight)continue;const dx=x-r.x-r.width/2,dy=y-r.y-r.height*.2,far=Math.max(r.width*.75,Math.hypot(dx,dy));aim(c,dx/far,dy/far)}
+  });
+  spot=[e.clientX,e.clientY];
+});
+document.documentElement.addEventListener('pointerleave',rest);
+for(const k of ['pointerup','pointercancel'])addEventListener(k,e=>{if(e.pointerType!=='mouse')rest()});
+
 /* sounds, only after a tap */
 let audio=null;
 function play(notes){

@@ -58,11 +58,12 @@ header{display:flex;align-items:center;gap:8px 16px;padding-top:18px;width:100%}
 .f span{display:block;font-size:max(13px,calc(var(--s)*.085));margin-top:.45em;max-width:calc(var(--s)*.86);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* The cube's eyes sit above the number, on the face in use only. data-mood on .cube: awake, wide, nap or happy. */
 .f div{top:calc(var(--s)*.05)}
-.eyes{position:absolute;top:10.5%;direction:ltr;display:flex;gap:calc(var(--s)*.17);opacity:0;translate:var(--gx,0) var(--gy,0);transition:opacity .25s,translate .3s}
+.eyes{position:absolute;top:10.5%;direction:ltr;display:flex;gap:calc(var(--s)*.17);opacity:0;translate:calc(var(--s)*var(--gx,0)*.1) calc(var(--s)*min(var(--gy,0)*.045,.018));transition:opacity .25s,translate .16s ease-out} /* --gx, --gy: where it looks, from -1 to 1 */
 .me .eyes{opacity:1}
-.eyes i{position:relative;width:calc(var(--s)*.07);height:calc(var(--s)*.095);border:0 solid;border-radius:50%;background:currentColor;transition:scale .2s}
-.eyes i::after{content:"";position:absolute;left:48%;top:14%;width:34%;height:27%;border-radius:50%;background:#fff}
+.eyes i{position:relative;overflow:clip;width:calc(var(--s)*.07);height:calc(var(--s)*.095);border:0 solid;border-radius:50%;background:currentColor;transition:scale .2s}
+.eyes i::after{content:"";position:absolute;left:48%;top:14%;width:34%;height:27%;border-radius:50%;background:#fff;translate:calc(var(--gx,0)*28%) calc(var(--gy,0)*70%);transition:translate .16s ease-out}
 [data-mood=wide] .eyes i{scale:1.22}
+[data-mood=nap] .eyes{translate:none}
 :is([data-mood=nap],[data-mood=happy]) .eyes i{background:none;width:calc(var(--s)*.095);height:calc(var(--s)*.05);margin:calc(var(--s)*.025) calc(var(--s)*-.0125)}
 :is([data-mood=nap],[data-mood=happy]) .eyes i::after{content:none}
 [data-mood=nap] .eyes i{border-bottom-width:calc(var(--s)*.026);border-radius:0 0 50% 50%/0 0 100% 100%}
