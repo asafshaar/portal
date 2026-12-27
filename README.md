@@ -1,17 +1,16 @@
 # shaarhq.com
 
-A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are five islands for things already built. Static files, served by GitHub Pages from the root of `main`.
+A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are five islands for things already built. The time cube's island opens its own page. Static files, served by GitHub Pages from the root of `main`.
 
 - `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
 - `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow fonttools brotli`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
 - `logo.svg`, `logo-light.svg` (for dark backgrounds), `favicon.svg`, `apple-touch-icon.png`: the logo, a gate with a small glowing door (שער). The gate on the island is the same shape, `gate()` in `art/lib.py`
 - `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
+- `time-cube/`: the page about The time cube, https://shaarhq.com/time-cube/ in English and `he/` in Hebrew. The two pages share `page.css` and `page.js`; a change of words goes in both. The app itself is in asafshaar/nexus, and the look of the cube is copied from there. `icon.svg` is the app's icon: the shaarhq gate on one side of the cube
 - `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves three forms (the wish on the home page, the Notify Hub contact form and the wishes from The time cube) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
 
 To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places five islands as three and two; adjust the `.isles` columns in `index.html` when the number changes.
-
-The "Make your wish" button opens a bit payment link that expires on 26 December 2027. Replace the link in `index.html` before then.
 
 The earlier gate page is in the history, at commit `66d0d31`.
 
