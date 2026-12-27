@@ -11,6 +11,8 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 
 To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list.
 
+The "Make your wish" button opens a bit payment link that expires on 26 December 2027. Replace the link in `index.html` before then.
+
 The earlier gate page is in the history, at commit `66d0d31`.
 
 Fonts: Caprasimo and Rubik (SIL Open Font License, see `dream/OFL.txt`).
