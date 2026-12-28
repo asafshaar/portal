@@ -110,7 +110,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <p id="thanks" tabindex="-1">Thanks, we got your details. We’ll be in touch.</p>
 </section>
 </main>
-<footer class="wrap"><a href="https://shaarhq.com/">shaarhq.com</a></footer>
+<footer class="wrap"><a href="https://shaarhq.com/">shaarhq.com</a><p>We count visits, without names.</p></footer>
+<script src="../stats.js" data-lib="vendor/posthog.js" data-app="notify-hub" defer></script>
 <script>
 const form = document.getElementById("form"), error = document.getElementById("error"), button = form.querySelector("button");
 form.addEventListener("submit", async (e) => {
@@ -122,6 +123,7 @@ form.addEventListener("submit", async (e) => {
     const res = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)), headers: { Accept: "application/json" } });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
+    window.shCount?.("details_sent");
     form.hidden = true;
     const thanks = document.getElementById("thanks");
     thanks.style.display = "block";
