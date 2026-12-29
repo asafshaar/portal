@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://shaarhq.com/</loc>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/time-cube/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/time-cube/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/time-cube/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/time-cube/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/time-cube/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/time-cube/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/time-cube/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/time-cube/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/notify-hub/</loc>
+  </url>
+</urlset>
