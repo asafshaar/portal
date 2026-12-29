@@ -10,7 +10,8 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `time-cube/`: the page about The time cube, https://shaarhq.com/time-cube/ in English and `he/` in Hebrew. The two pages share `page.css` and `page.js`; a change of words goes in both. The app itself is in asafshaar/nexus, and the look of the cube is copied from there. `icon.svg` is the app's icon: the shaarhq gate on one side of the cube
 - `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves three forms (the wish on the home page, the Notify Hub contact form and the wishes from The time cube) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
 
-- `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses
+- `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses. To stop counting a device of your own, open https://shaarhq.com/?count=no on it once (`?count=yes` undoes it). This covers these pages and The time cube
+- `robots.txt`, `sitemap.xml`: for search engines. Add each new page to the sitemap
 
 To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places five islands as three and two; adjust the `.isles` columns in `index.html` when the number changes.
 
