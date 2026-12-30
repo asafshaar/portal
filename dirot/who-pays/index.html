@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>מי משלם לאתר הדירות? | shaarhq</title>
+<meta name="description" content="סרטון קצר: מאיפה מגיע הכסף של אתרי הדירות הגדולים, ומה עשינו אחרת.">
+<meta name="theme-color" content="#0b2239">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../dream/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="מי משלם לאתר הדירות שלכם?">
+<meta property="og:description" content="סרטון של פחות מדקה.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shaarhq.com/dirot/who-pays/">
+<meta property="og:image" content="https://shaarhq.com/dirot/who-pays/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Rubik;src:url(../../dream/rubik-hebrew.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:Rubik;src:url(../../dream/rubik.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-024F,U+2000-206F,U+20AC}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b2239;-webkit-text-size-adjust:100%}
+body{font:500 1.125rem/1.5 Rubik,system-ui,sans-serif;color:#fff}
+p{margin:0}
+#stage{position:fixed;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none;
+--wall:#3b5b70;--side:#2f4c60;--roof:#14344a;--pane:#1d3b50;--land:#24404a;--sand:#4d5a5c;--sea:#12405a;--sea2:#0d3148;--far:#1b3a52;--near:#24465f;--leaf:#1f4b47;--text:#fff}
+#stage.day{--wall:#fff;--side:#dcebee;--roof:#0a6480;--pane:#9ccbd5;--land:#6fa86a;--sand:#f0cf98;--sea:#3b9db0;--sea2:#0a6480;--far:#c9dfe2;--near:#e6eff0;--leaf:#4c8f52;--text:#083c4d}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block}
+#world [class^=c-]{transition:fill 2.4s}
+.c-wall{fill:var(--wall)}.c-side{fill:var(--side)}.c-roof{fill:var(--roof)}.c-pane{fill:var(--pane)}.c-land{fill:var(--land)}.c-sand{fill:var(--sand)}.c-sea{fill:var(--sea)}.c-sea2{fill:var(--sea2)}.c-far{fill:var(--far)}.c-near{fill:var(--near)}.c-leaf{fill:var(--leaf)}
+#daysky,#sunny{opacity:0;transition:opacity 2.6s}
+.day #daysky,.day #sunny{opacity:1}
+#stars,#moon{transition:opacity 1.6s}
+.day #stars,.day #moon{opacity:0}
+#sun{transform:translateY(420px);transition:transform 4.5s cubic-bezier(.2,.7,.3,1)}
+.day #sun{transform:none}
+.lit{fill:#ffc75c;opacity:0;transition:opacity .9s}
+.city .lit{opacity:.92}
+.city.k1 .l0,.city.k2 .l1,.city.k3 .l2{opacity:.05}
+.day .lit{opacity:0!important}
+.halo{opacity:0;transition:opacity 1.2s}
+.city.k4 .halo{opacity:1}
+.city.k5 .l3{opacity:.4}.city.k5 .halo.o{opacity:.15}
+#homehalo{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity 1s}
+.k4 #homehalo,.arc #homehalo{opacity:1}
+.k5 #homehalo{animation:pulse 1.6s ease-in-out infinite alternate}
+.flash #homehalo{opacity:1;animation:flash 2.2s ease-out}
+@keyframes pulse{from{scale:.8}to{scale:1.35}}
+@keyframes flash{from{scale:.1}45%{scale:2.6}to{scale:1}}
+.rings{opacity:0;transition:opacity .4s}
+.mtalk .m .rings,.ctalk .c .rings{opacity:1}
+.rings path{animation:ring 1.5s ease-out infinite;opacity:0}
+.rings path:nth-child(2){animation-delay:.3s}.rings path:nth-child(3){animation-delay:.6s}
+@keyframes ring{25%{opacity:1}100%{opacity:0}}
+.mouth{transform-box:fill-box;transform-origin:center}
+.mtalk .m .mouth,.ctalk .c .mouth{animation:talk .28s ease-in-out infinite alternate}
+@keyframes talk{from{scale:1 .5}to{scale:.8 2}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,95%,100%{scale:1 1}97.500%{scale:1 .1}}
+.body{animation:breathe 3.6s ease-in-out infinite alternate}
+@keyframes breathe{to{transform:translateY(-1px)}}
+#guest,#cups{opacity:0;transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.8,.3,1)}
+#guest{transform:translateX(26px)}
+.guest #guest,.guest #cups{opacity:1;transform:none}
+#beam{opacity:0;transition:opacity 3s 1s}
+.guest #beam{opacity:.75}
+.guest #mphone{opacity:0}
+#clairewalk{transition:opacity .8s}
+.day #clairewalk{opacity:0}
+#path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.arc #path{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.7s ease-in-out}
+#wave{animation:wave 7s linear infinite}
+@keyframes wave{to{transform:translateX(-120px)}}
+
+.scrim{position:absolute;inset:0 0 auto;height:42%;pointer-events:none;background:linear-gradient(#0b2239f2 35%,#0b2239b0 70%,#0b223900);transition:opacity 2s}
+.scrim.d{background:linear-gradient(#e9f4f3f7 40%,#f3efe0c0 72%,#fdebcf00);opacity:0}
+.day .scrim.d{opacity:1}.day .scrim.n{opacity:0}
+
+#say{position:absolute;inset:calc(74px + env(safe-area-inset-top)) 0 auto;margin:0 auto;padding-inline:24px;max-width:860px;text-align:center;color:var(--text);pointer-events:none;transition:color 1.5s}
+.big{font-weight:800;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.18;letter-spacing:-.02em;text-wrap:balance}
+.big+.big{margin-top:.25em}
+.speech{font-weight:600;font-size:clamp(1.45rem,3.2vw,2.35rem);line-height:1.42;text-wrap:balance}
+.who{display:block;font-size:1.0625rem;font-weight:500;color:#ffc75c;margin-bottom:6px}
+.sub{margin-top:10px;font-size:clamp(1.0625rem,1.8vw,1.3rem);font-weight:400;color:#cfe3ea}
+.on{animation:rise .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.w{opacity:0;transition:opacity .25s}
+.w.s{opacity:1}
+.f.s{color:#ffd37d}
+.f.gone{opacity:.28;transition:opacity .5s}
+.fly{position:fixed;z-index:5;margin:0;white-space:nowrap;font-weight:700;color:#ffd37d;text-shadow:0 0 22px #ffb53d;pointer-events:none;transform-origin:0 0}
+
+
+
+#bars{position:absolute;inset:calc(14px + env(safe-area-inset-top)) 14px auto;display:flex;gap:5px}
+#bars i{flex:1;height:4px;border-radius:4px;background:#8fa9b566;overflow:hidden}
+#bars i::after{content:"";display:block;height:100%;width:calc(var(--p,0)*100%);background:var(--text)}
+.nav{position:absolute;top:60px;bottom:76px;width:38%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#next{left:0;width:62%}#back{right:0}
+.nav:focus-visible{outline:3px solid #ffc75c;outline-offset:-6px;border-radius:14px}
+#top{position:absolute;inset:calc(27px + env(safe-area-inset-top)) 14px auto;display:flex;justify-content:space-between;align-items:center;font-size:1rem;line-height:1.3;color:var(--text);pointer-events:none;transition:color 1.5s}
+#top b{font-weight:700;background:#ffc75c;color:#083c4d;border-radius:8px;padding:3px 11px}
+#left{font-weight:600;font-variant-numeric:tabular-nums}
+.big mark{background:#ffc75c;color:#083c4d;border-radius:10px;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.big.after{margin-top:.7em}
+.num{font-weight:800;font-size:clamp(3.6rem,9vw,6.4rem);line-height:1;letter-spacing:-.03em;color:#ffc75c;font-variant-numeric:tabular-nums}
+.fact{font-weight:600;font-size:clamp(1.2rem,2.4vw,1.75rem);line-height:1.35;text-wrap:balance;margin-top:8px}
+.src{font-size:1rem;color:#cfe3ea;margin-top:8px}
+.key{display:grid;gap:7px;justify-content:center;text-align:start;margin-top:10px;font-weight:600;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.3}
+.key span::before{content:"";display:inline-block;width:.8em;height:.95em;border-radius:3px;background:var(--c);margin-inline-end:.55em;vertical-align:-.1em}
+.key b{display:inline-block;min-width:2.6em;font-weight:800}
+.win{fill:#1d3b50;transition:fill .35s}
+.z .t0 .a,.r .t1 .a,.y .t2 .a{fill:#ffc75c}.y .t2 .d{fill:#5fd0c0}.y .t2 .p{fill:#ff8a6b}
+.z .t0 .win,.r .t1 .win,.y .t2 .win{transition-delay:calc(var(--i)*14ms)}
+.sign{font:800 78px Rubik,sans-serif;fill:#fff;text-anchor:middle}
+.day .sign{fill:#fff}.day .win{fill:#9ccbd5!important}
+#srcs{flex:1 0 100%;order:4;text-align:center;font-size:1rem;color:#083c4d}
+#srcs summary{cursor:pointer;font-weight:600;min-height:44px;line-height:44px}
+#srcs p{font-size:1rem;color:#083c4d;order:0;text-wrap:balance}#end #srcs a{all:unset;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#srcs[open]{position:fixed;inset:auto 12px 12px;margin:auto;max-width:640px;max-height:calc(100dvh - 24px);overflow:auto;background:#fff;border-radius:16px;padding:0 16px 14px;z-index:9}#srcs p+p{margin-top:8px}
+#foot{position:absolute;inset:auto 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;color:#fff}
+#foot a,#foot button{font:500 1rem/1 Rubik,system-ui,sans-serif;color:#fff;background:#0b2239b3;border:0;border-radius:12px;min-height:46px;padding:0 18px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+#foot :focus-visible,#end :focus-visible{outline:3px solid #ffc75c;outline-offset:3px}
+#end{position:absolute;inset:auto 0 calc(84px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-inline:20px}
+#end[hidden]{display:none}
+#end a,#end button{font:700 1.125rem/1.2 Rubik,system-ui,sans-serif;color:#083c4d;background:#ffb53d;border:2px solid #ffb53d;border-radius:14px;padding:15px 24px;text-decoration:none;cursor:pointer}
+#end button{background:#fff;border-color:#fff}
+#end p{flex:1 0 100%;text-align:center;font-size:1rem;color:#083c4d;order:3}
+@media (max-height:700px){#say{top:66px}.big{font-size:1.8rem}.speech{font-size:1.4rem}}
+@media (prefers-reduced-motion:reduce){#stage *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+<svg id="world" aria-hidden="true" preserveAspectRatio="none">
+<defs>
+<linearGradient id="gn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2239"/><stop offset=".62" stop-color="#1b3f63"/><stop offset=".9" stop-color="#6b5a7c"/><stop offset="1" stop-color="#d98a6c"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9dbe6"/><stop offset=".65" stop-color="#d9ecea"/><stop offset="1" stop-color="#ffdf9f"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffd37d" stop-opacity=".95"/><stop offset=".35" stop-color="#ffb53d" stop-opacity=".45"/><stop offset="1" stop-color="#ffb53d" stop-opacity="0"/></radialGradient>
+<linearGradient id="gb" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffd37d" stop-opacity="0"/></linearGradient>
+<clipPath id="room"><rect x="60" y="340" width="180" height="125" rx="5"/></clipPath>
+<g id="head"><circle cy="-20" r="17"/></g>
+</defs>
+<rect x="-6000" y="-3000" width="12000" height="4000" fill="url(#gn)"/>
+<g id="stars" fill="#fff"></g>
+<g id="moon"><circle cx="-260" cy="40" r="46" fill="#f7ecd0"/><circle cx="-242" cy="30" r="40" fill="#143252"/></g>
+<rect id="daysky" x="-6000" y="-3000" width="12000" height="4000" fill="url(#gd)"/>
+<g id="sun"><circle cx="545" cy="250" r="420" fill="url(#gl)" opacity=".6"/><circle cx="545" cy="250" r="92" fill="#ffb53d"/></g>
+<path class="c-sea" d="M-6000 880H-60V1100H-6000z"/>
+<g id="wave"><path class="c-sea2" id="wv"/></g>
+<g id="city"></g>
+<path class="c-sand" d="M-6000 1000H-250q60 0 110-20t130-20H6000V4000H-6000z"/>
+<path class="c-land" d="M-40 960H6000v22H-52z"/>
+<g id="home">
+<path class="c-wall" d="M0 300h420v660H0z"/><path class="c-side" d="M376 300h44v660h-44z"/><path class="c-roof" d="M-14 280h448v24H-14z"/><path class="c-wall" d="M280 226h76v54h-76z"/><path d="M96 280v-46M76 244h40" stroke="#6f93a5" stroke-width="5"/>
+<g id="panes"></g>
+<path fill="#0f766e" d="M258 960V868a42 42 0 0 1 84 0v92z"/><path fill="#ffdf9f" d="M282 960v-76a18 18 0 0 1 36 0v76z"/>
+<circle id="homehalo" cx="150" cy="402" r="230" fill="url(#gl)"/>
+<g clip-path="url(#room)">
+<rect x="60" y="340" width="180" height="125" fill="#f4b95a"/><rect x="60" y="340" width="180" height="40" fill="#f7c878"/>
+<path d="M72 392h44" stroke="#a5642c" stroke-width="3"/><path d="M76 390v-12h7v12M85 390v-16h6v16M93 390v-10h8v10" fill="#0a6480"/><path d="M104 390v-9h9v9z" fill="#e4694a"/>
+<rect x="84" y="350" width="22" height="16" rx="1" fill="#fff"/><circle cx="91" cy="358" r="3" fill="#e4694a"/><circle cx="98" cy="359" r="3" fill="#0a6480"/>
+<path d="M206 340v14" stroke="#7a4a20" stroke-width="2"/><path d="M194 366l6-13h12l6 13z" fill="#fff3d6"/><circle cx="206" cy="370" r="34" fill="url(#gl)" opacity=".7"/>
+<path d="M222 446c-14-18-10-30-2-40 0 12 2 18 4 24 2-10 8-14 13-16-1 14-5 24-11 32z" fill="#2f7d55"/><path d="M212 444h20l-3 22h-14z" fill="#e4694a"/>
+<path id="beam" d="M240 340L240 400 120 465H60V430z" fill="url(#gb)"/>
+<g class="m" transform="translate(140 424)">
+<circle cx="13" cy="-43" r="8" fill="#cfd6dc"/><circle cy="-23" r="19.500" fill="#cfd6dc"/>
+<g class="body"><path d="M-32 60V24q0-22 24-24H8q24 2 24 24v36z" fill="#0f766e"/><path d="M-7-8h14V3q-7 6-14 0z" fill="#d99f78"/></g>
+<circle cy="-20" r="16" fill="#edbb95"/><path d="M-17-22q4-15 18-15t16 15q-10-3-15-10-7 8-19 10z" fill="#cfd6dc"/>
+<g class="eyes" fill="#33241c"><circle cx="-6" cy="-19" r="1.800"/><circle cx="6" cy="-19" r="1.800"/></g><g fill="none" stroke="#7b5a45" stroke-width="1"><circle cx="-6" cy="-19" r="4.600"/><circle cx="6" cy="-19" r="4.600"/><path d="M-1.400-19h2.800"/></g>
+<path class="mouth" d="M-4-11q4 4.500 8 0z" fill="#a8433a"/><circle cx="-11" cy="-13" r="2.600" fill="#e8937a" opacity=".6"/><circle cx="11" cy="-13" r="2.600" fill="#e8937a" opacity=".6"/>
+<g id="mphone"><path d="M-27 30Q-40 12-23-2" fill="none" stroke="#0b6059" stroke-width="10" stroke-linecap="round"/><rect x="-26" y="-20" width="9" height="19" rx="2" transform="rotate(14 -21 -10)" fill="#083c4d"/><circle cx="-22" cy="-3" r="5" fill="#edbb95"/>
+<g class="rings" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"><path d="M-33-18a12 12 0 0 0 0 14"/><path d="M-40-24a21 21 0 0 0 0 26"/><path d="M-47-30a30 30 0 0 0 0 38"/></g></g>
+</g>
+<g id="guest"><g transform="translate(192 426)">
+<path d="M-19 8v-30a19 20 0 0 1 38 0V8z" fill="#43261c"/><path d="M-29 60V24q0-21 22-23H7q22 2 22 23v36z" fill="#ff8a6b"/><path d="M-6-8H6V3q-6 5-12 0z" fill="#d99f78"/><circle cy="-20" r="15.500" fill="#f2c6a2"/><path d="M-17-18q0-20 17-20t17 20q-7-3-10-10-9 8-24 10z" fill="#43261c"/><g class="eyes" fill="#33241c"><circle cx="-6" cy="-18" r="1.800"/><circle cx="6" cy="-18" r="1.800"/></g><path d="M-5-11q5 6 10 0z" fill="#a8433a"/></g></g>
+<g id="cups"><path d="M60 455h180v12H60z" fill="#a5642c"/><path d="M112 442h13v11q-6.500 4-13 0zM206 442h13v11q-6.500 4-13 0z" fill="#fff"/><path d="M116 438q-3-5 0-9M121 438q3-5 0-9M210 438q-3-5 0-9M215 438q3-5 0-9" stroke="#fff" stroke-width="1.500" fill="none"/></g>
+</g>
+<path d="M44 462h212v10H44z" fill="#8fb0bb"/><path d="M50 438h200M50 438v26M75 438v26M100 438v26M125 438v26M150 438v26M175 438v26M200 438v26M225 438v26M250 438v26" stroke="#0a6480" stroke-width="3" fill="none"/>
+</g>
+<g id="promenade"><path d="M-1500 960H-330M-1500 930H-330" stroke="#7f9dab" stroke-width="5"/><path id="posts" stroke="#7f9dab" stroke-width="5"/>
+<g><path d="M-760 1000q12-120-6-240" stroke="#6b4a33" stroke-width="13" fill="none"/><path class="c-leaf" d="M-766 762q-60-46-108 6 56-18 108-6-70 6-84 60 40-44 84-60-14 40 6 78 10-44-6-78 44 14 64 62 4-52-64-62 54-14 98 14-32-56-98-14 8-50-34-70 6 40 34 70z"/></g>
+<path d="M-400 1000V770q0-26-30-26" stroke="#7f9dab" stroke-width="7" fill="none"/><circle cx="-436" cy="752" r="11" fill="#ffd37d"/><circle cx="-436" cy="752" r="90" fill="url(#gl)" opacity=".65"/></g>
+<g id="clairewalk"><g class="c" transform="translate(-560 868)">
+<path d="M-11 90v42M11 90v42" stroke="#26303d" stroke-width="12"/><path d="M-20 136h16M4 136h16" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+<path d="M-19 10v-32a19 20 0 0 1 38 0v32z" fill="#43261c"/><g class="body"><path d="M-34 98L-24 22Q-22 2-6 1H6q16 1 18 21l10 76z" fill="#ff8a6b"/><path d="M0 6v90" stroke="#d96a4e" stroke-width="2"/><path d="M-6-8H6V3q-6 5-12 0z" fill="#d99f78"/></g>
+<circle cy="-20" r="15.500" fill="#f2c6a2"/><path d="M-17-18q0-20 17-20t17 20q-7-3-10-10-9 8-24 10z" fill="#43261c"/><g class="eyes" fill="#33241c"><circle cx="-6" cy="-18" r="1.800"/><circle cx="6" cy="-18" r="1.800"/></g><path class="mouth" d="M-4-11q4 4.500 8 0z" fill="#a8433a"/><circle cx="11" cy="-12" r="2.600" fill="#ee9a80" opacity=".7"/><circle cx="-11" cy="-12" r="2.600" fill="#ee9a80" opacity=".7"/>
+<path d="M22 28Q42 18 24-1" fill="none" stroke="#e8755a" stroke-width="10" stroke-linecap="round"/><rect x="17" y="-20" width="9" height="19" rx="2" transform="rotate(-14 21 -10)" fill="#083c4d"/><circle cx="22" cy="-3" r="5" fill="#f2c6a2"/>
+<g class="rings" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round"><path d="M33-18a12 12 0 0 1 0 14"/><path d="M40-24a21 21 0 0 1 0 26"/><path d="M47-30a30 30 0 0 1 0 38"/></g>
+</g></g>
+<path id="path" pathLength="1" d="M-530 850C-440 480-120 330 130 405" fill="none" stroke="#ffd37d" stroke-width="7" stroke-linecap="round"/>
+</svg>
+<div class="scrim n"></div><div class="scrim d"></div>
+<div id="say" aria-live="polite"></div>
+<button class="nav" id="back" aria-label="אחורה"></button><button class="nav" id="next" aria-label="קדימה"></button>
+<div id="bars" aria-hidden="true"></div>
+<div id="top"><b>מי משלם?</b><span id="left" role="timer" aria-live="off"></span></div>
+<div id="foot"><button id="pause">עצירה</button><a href="../">לדלג על הסרטון</a></div>
+<div id="end" hidden><a href="../" data-count="story_to_page">איך זה עובד</a><button id="again">לראות שוב</button><p>האתר שלנו הוא אב־טיפוס, חינם, ומתחיל בנתניה.</p><details id="srcs"><summary>המקורות למספרים</summary><p>Zillow: תחום המגורים (Residential) היה 66% מההכנסות ב־2025, <a href="https://www.sec.gov/Archives/edgar/data/1617640/000161764026000015/z-20251231.htm">דוח שנתי לרשות ניירות ערך בארה״ב</a>. מוכר פרטי יכול לפרסם שם בחינם.</p><p>Rightmove: תחום Agency הכניס 304.7 מתוך 425.1 מיליון ליש״ט ב־2025, <a href="https://plc.rightmove.co.uk/content/uploads/2026/02/260227-FY25-Presentation.pdf">תוצאות שנתיות</a>. <a href="https://faq.rightmove.co.uk/support/solutions/articles/7000048750-is-rightmove-an-estate-agent-">פרסום דרך מתווך</a>.</p><p>יד2: חלוקת ההכנסות בתחום הנדל״ן, תחזית ל־2025, <a href="https://www.calcalist.co.il/market/article/o40pj3o5m">כלכליסט, 29.10.2025</a>. גם שם יש מסלול חינם למוכר פרטי.</p></details></div>
+</div>
+<script src="../../stats.js" data-lib="vendor/posthog.js" data-app="dirot" defer></script>
+<script>
+/* The second film, on the same engine as ../story/. Every number in it has a source on the last screen: change them together.
+   A short film in one drawn world. Each scene says where the camera goes, what is on at its start, and what happens at which moment (at).
+   A clock that can stop drives it, so pausing, going back and going on always work. Tap the left for next, the right for back.
+   Camera: the box x,y,w,h of the world is fitted into the part of the screen between top and bottom (0 to 1). */
+const $=id=>document.getElementById(id),stage=$('stage'),world=$('world'),say=$('say');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The parts of the world that repeat */
+{
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  let s='';for(let i=0;i<230;i++)s+=`<circle cx="${(rnd()*3600-1500).toFixed()}" cy="${(rnd()*1700-1000).toFixed()}" r="${(rnd()*2.200+.8).toFixed(1)}" opacity="${(rnd()*.7+.2).toFixed(2)}"/>`;
+  $('stars').innerHTML=s;
+  let w='M-6000 930';for(let x=-6000;x<0;x+=120)w+='q30-14 60 0t60 0';$('wv').setAttribute('d',w+'V1100H-6000z');
+  let p='';for(let x=-1500;x<-320;x+=60)p+=`M${x} 930V1000`;$('posts').setAttribute('d',p);
+  let q='';for(const [x,y] of [[270,350],[70,510],[270,510],[70,670],[270,670],[70,830]])q+=`<rect class="c-pane" x="${x}" y="${y}" width="82" height="86" rx="4"/><rect class="lit l${x>200?0:y>600?1:2}" x="${x}" y="${y}" width="82" height="86" rx="4"/><path d="M${x+41} ${y}v86" stroke="#8fb0bb" stroke-width="5"/>`;
+  $('panes').innerHTML=q;
+  let c='',halos='';const five=[[1,2,1],[2,3,0],[0,3,1],[1,5,2]];
+  const row=(xs,cls,windows)=>xs.forEach(([x,width,top],b)=>{
+    c+=`<rect class="${cls}" x="${x}" y="${top}" width="${width}" height="${980-top}"/>`;
+    if(!windows)return;
+    const n=Math.floor((width-20)/46),gap=(width-n*26)/(n+1);
+    for(let r=0;top+26+r*52<900;r++)for(let k=0;k<n;k++){
+      const X=x+gap+k*(26+gap),Y=top+26+r*52,hit=five.some(f=>f[0]===b&&f[1]===r&&f[2]===k),u=rnd(),l=hit?3:u<.5?0:u<.8?1:2;
+      c+=`<rect class="c-pane" x="${X}" y="${Y}" width="26" height="30" rx="2"/>`;
+      if(hit||rnd()<.8)c+=`<rect class="lit l${l}" x="${X}" y="${Y}" width="26" height="30" rx="2"/>`;
+      if(hit)halos+=`<circle class="halo o" cx="${X+13}" cy="${Y+15}" r="80" fill="url(#gl)"/>`;
+    }
+  });
+  row([[450,150,520],[1090,170,420],[1690,170,470],[2290,200,400],[2520,170,520],[2720,220,440]],'c-far');
+  // Three towers. Every tower has 100 windows, and every window is one percent of the income.
+  const TOWERS=[['Zillow',[66]],['Rightmove',[72]],['יד2',[50,36,6]]],W=470;
+  TOWERS.forEach(([name,parts],t)=>{
+    const x=640+t*600,top=230;let w='';
+    for(let k=0;k<100;k++){
+      let q=k,cl='';for(const [m,p] of parts.entries()){if(q>=0&&q<p){cl='adp'[m];break}q-=p}
+      w+=`<rect class="win ${cl}" style="--i:${k}" x="${x+39+(9-k%10)*40}" y="${top+150+(9-Math.floor(k/10))*50}" width="32" height="36" rx="3"/>`;
+    }
+    c+=`<g class="t${t}"><rect class="c-near" x="${x}" y="${top}" width="${W}" height="${962-top}"/><rect x="${x-14}" y="${top}" width="${W+28}" height="122" rx="6" fill="#0a4a63"/><text class="sign" x="${x+W/2}" y="${top+88}">${name}</text><path d="M${x+W/2-42} 962v-52h84v52z" fill="#14344a"/>${w}</g>`;
+  });
+  $('city').innerHTML=c+halos;
+}
+
+/* What is said */
+const cls=(c,on=true)=>()=>stage.classList.toggle(c,on);
+const line=(html,c='big')=>()=>say.insertAdjacentHTML('beforeend',`<p class="${c} on">${html}</p>`);
+const show=html=>()=>{say.innerHTML=html};
+/* A number that climbs while the windows light up */
+const count=(id,to)=>()=>{const e=$(id);if(calm){e.textContent=to+'%';return}const t0=performance.now(),run=()=>{const p=Math.min(1,(performance.now()-t0)/1100);if(!e.isConnected)return;e.textContent=Math.round(to*(1-(1-p)**3))+'%';if(p<1)requestAnimationFrame(run)};run()};
+const lit=(...c)=>stage.classList.add(...c);
+const tower=(t,top=.44)=>[600+t*600,215,550,760,top,.99];
+const SCENES=[
+ {ms:7600,cam:[600,190,1760,790,.4,1],start(){return[[400,line('מי משלם לאתר הדירות שלכם?')],[3900,line('בואו נספור. כל חלון הוא אחוז אחד מההכנסות.','fact on')]]}},
+ {ms:9400,cam:tower(0),start(){return[[900,show('<p class="num" id="n0">0%</p>')],[1000,()=>{lit('z');count('n0',66)()}],[2700,line('מפרסום וכלי עבודה למתווכים, וגם מפרסום ליזמים.','fact')],[4300,line('Zillow, ארצות הברית. דוח שנתי 2025','src')]]}},
+ {ms:9800,cam:tower(1),start(){lit('z');return[[900,show('<p class="num" id="n1">0%</p>')],[1000,()=>{lit('r');count('n1',72)()}],[2700,line('ממשרדי תיווך, למכירה ולהשכרה.','fact')],[3700,line('Rightmove, בריטניה. דוח שנתי 2025','src')],[5400,line('ומוכר פרטי? יכול לפרסם שם רק דרך מתווך.','fact')]]}},
+ {ms:11000,cam:tower(2),start(){lit('z','r');return[[700,line('ההכנסות של יד2 מנדל״ן','fact')],[1400,()=>{say.insertAdjacentHTML('beforeend','<div class="key"></div>');lit('y')}],
+   ...[['#ffc75c','50%','מתווכים וסוכנויות'],['#5fd0c0','36%','יזמים'],['#ff8a6b','6%','אנשים פרטיים']].map(([c,n,w],i)=>[1600+i*1300,()=>say.querySelector('.key').insertAdjacentHTML('beforeend',`<span class="on" style="--c:${c}"><b>${n}</b>${w}</span>`)]),
+   [5900,line('לפי נתונים שפרסם כלכליסט, תחזית ל־2025','src')]]}},
+ {ms:8600,cam:[600,190,1760,790,.42,1],start(){lit('z','r','y');return[[400,line('אתרים גדולים, ואפשר למצוא בהם דירה.','fact')],[2700,line('אבל כשהמתווך הוא הלקוח הגדול, מי עומד במרכז?')]]}},
+ {ms:8200,cam:[-110,240,660,770,.44,1],start(){lit('z','r','y','k4');return[[1300,line('בנינו אתר אחר.')],[3300,line('<mark>אף מתווך לא מפרסם כאן,</mark>')],[4600,line('<mark>ואף מתווך לא משלם.</mark>')]]}},
+ {ms:8200,cam:[-700,280,1000,740,.42,1],start(){return[[700,cls('arc')],[1500,line('הוא עובד בשביל שני אנשים:')],[3200,line('מי שמוכר, ומי שקונה.')]]}},
+ {ms:5000,cam:[-330,190,1000,830,.4,.72],start(){stage.classList.add('day','guest');return[[300,line('<mark>בלי מתווכים.</mark>')],[1400,line('בלי עמלה.')],[2500,line('ישר ביניכם.')],[3600,()=>{$('end').hidden=false;$('foot').hidden=true;$('foot').style.display='none'}]]}},
+];
+
+const PACE=1.43; // how much faster the film runs than the moments written above
+const total=SCENES.reduce((a,s)=>a+s.ms,0);
+let n=-1,t=0,beats=[],extra=null,paused=false,last=0,from=null,camAt=0,target;
+$('bars').innerHTML=SCENES.map(()=>'<i></i>').join('');const bars=[...$('bars').children];
+const box=([x,y,w,h,top,bottom])=>{const H=innerHeight*(bottom-top),z=Math.min(innerWidth/w,H/h);return{x:x+w/2,y:y+h/2-(innerHeight*(top+bottom)/2-innerHeight/2)/z,z}};
+let cam=null;
+const view=()=>({x:cam.x-innerWidth/2/cam.z,y:cam.y-innerHeight/2/cam.z,w:innerWidth/cam.z,h:innerHeight/cam.z});
+const move=c=>{from=cam;target=c;camAt=0};
+function go(i){
+  if(i<0)i=0;if(i>=SCENES.length)return;
+  n=i;t=0;extra=null;stage.querySelectorAll('.fly').forEach(e=>e.remove());
+  stage.className='';say.innerHTML='';
+  $('end').hidden=true;$('foot').hidden=false;$('foot').style.display='';
+  const s=SCENES[i];move(s.cam);beats=s.start().sort((a,b)=>a[0]-b[0]);if(s.cam2)beats.push([s.cam2[0],()=>move(s.cam2[1])]);beats.sort((a,b)=>a[0]-b[0]);
+  if(calm){while(beats.length){beats.shift()[1]();if(extra){beats.push(...extra);extra=null}}t=s.ms}
+  bars.forEach((b,k)=>b.style.setProperty('--p',k<i?1:0));
+  if(i===SCENES.length-1)window.shCount?.('whopays_finished');
+}
+const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+function step(d){
+  if(!paused&&!calm){
+    t+=d*PACE;while(beats.length&&beats[0][0]<=t){beats.shift()[1]();if(extra){beats.push(...extra);beats.sort((a,b)=>a[0]-b[0]);extra=null}}
+  }
+  const s=SCENES[n];bars[n].style.setProperty('--p',Math.min(1,t/s.ms));
+  if(!calm){const rest=Math.ceil((total-SCENES.slice(0,n).reduce((a,x)=>a+x.ms,0)-Math.min(t,s.ms))/PACE/1000),word=!$('end').hidden||rest<1?'':rest===1?'עוד שנייה':`עוד ${rest} שניות`;if($('left').textContent!==word)$('left').textContent=word}
+  camAt+=d;const to=box(target),p=calm||!from?1:ease(Math.min(1,camAt/2300));
+  if(p===1){cam=to;const drift=1+Math.min(camAt,14000)*.000004;if(!calm)cam.z*=drift}
+  else{const a=from;const z=Math.exp(Math.log(a.z)+(Math.log(to.z)-Math.log(a.z))*p),q=Math.abs(to.z-a.z)<1e-6?p:(1/a.z-1/z)/(1/a.z-1/to.z);cam={x:a.x+(to.x-a.x)*q,y:a.y+(to.y-a.y)*q,z}}
+  const v=view();world.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+  if(!paused&&!calm&&t>=s.ms&&n<SCENES.length-1)go(n+1);
+}
+function frame(now){const d=Math.min(60,now-last);last=now;if(!window.manual)step(d);requestAnimationFrame(frame)}
+const hold=v=>{paused=v;$('pause').textContent=v?'להמשיך':'עצירה'};
+$('next').onclick=()=>{hold(false);go(n+1)};$('back').onclick=()=>{hold(false);go(t>2500||n===0?n:n-1)};
+$('pause').onclick=()=>hold(!paused);$('again').onclick=()=>go(0);if(calm)$('pause').hidden=true;
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')$('next').click();else if(e.key==='ArrowRight')$('back').click();else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();hold(!paused)}});
+cam=box(SCENES[0].cam);cam.z*=.7;go(0);step(0);
+requestAnimationFrame(x=>{last=x;frame(x)});
+</script>
+</body>
+</html>
