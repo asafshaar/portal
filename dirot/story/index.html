@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>שמש בבוקר: סיפור על דירה | shaarhq</title>
-<meta name="description" content="מרים מספרת על הדירה שלה. קלייר מחפשת בית. סיפור של דקה וחצי על מכירה וחיפוש בדיבור.">
+<meta name="description" content="מרים מספרת על הדירה שלה. קלייר מחפשת בית. סרטון של דקה על מכירה וחיפוש בדיבור, בלי מתווכים.">
 <meta name="theme-color" content="#0b2239">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="preload" href="../../dream/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:title" content="מרים מוכרת את הדירה שלה. היא פשוט מספרת.">
-<meta property="og:description" content="סיפור של דקה וחצי.">
+<meta property="og:description" content="בלי מתווכים. סרטון של דקה.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://shaarhq.com/dirot/story/">
 <meta property="og:image" content="https://shaarhq.com/dirot/story/og.jpg">
@@ -119,6 +119,11 @@ p{margin:0}
 .nav{position:absolute;top:60px;bottom:76px;width:38%;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #next{left:0;width:62%}#back{right:0}
 .nav:focus-visible{outline:3px solid #ffc75c;outline-offset:-6px;border-radius:14px}
+#top{position:absolute;inset:calc(27px + env(safe-area-inset-top)) 14px auto;display:flex;justify-content:space-between;align-items:center;font-size:1rem;line-height:1.3;color:var(--text);pointer-events:none;transition:color 1.5s}
+#top b{font-weight:700;background:#ffc75c;color:#083c4d;border-radius:8px;padding:3px 11px}
+#left{font-weight:600;font-variant-numeric:tabular-nums}
+.big mark{background:#ffc75c;color:#083c4d;border-radius:10px;padding:0 .22em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.big.after{margin-top:.7em}
 #foot{position:absolute;inset:auto 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;color:#fff}
 #foot a,#foot button{font:500 1rem/1 Rubik,system-ui,sans-serif;color:#fff;background:#0b2239b3;border:0;border-radius:12px;min-height:46px;padding:0 18px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
 #foot :focus-visible,#end :focus-visible{outline:3px solid #ffc75c;outline-offset:3px}
@@ -127,7 +132,7 @@ p{margin:0}
 #end a,#end button{font:700 1.125rem/1.2 Rubik,system-ui,sans-serif;color:#083c4d;background:#ffb53d;border:2px solid #ffb53d;border-radius:14px;padding:15px 24px;text-decoration:none;cursor:pointer}
 #end button{background:#fff;border-color:#fff}
 #end p{flex:1 0 100%;text-align:center;font-size:1rem;color:#083c4d;order:3}
-@media (max-height:700px){#say{top:44px}.big{font-size:1.8rem}.speech{font-size:1.4rem}#card{padding:12px 18px;bottom:74px}}
+@media (max-height:700px){#say{top:66px}.big{font-size:1.8rem}.speech{font-size:1.4rem}#card{padding:12px 18px;bottom:74px}}
 @media (prefers-reduced-motion:reduce){#stage *{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -196,6 +201,7 @@ p{margin:0}
 <div id="card"></div>
 <button class="nav" id="back" aria-label="אחורה"></button><button class="nav" id="next" aria-label="קדימה"></button>
 <div id="bars" aria-hidden="true"></div>
+<div id="top"><b>ללא תיווך</b><span id="left" role="timer" aria-live="off"></span></div>
 <div id="foot"><button id="pause">עצירה</button><a href="../">לדלג על הסיפור</a></div>
 <div id="end" hidden><a href="../" data-count="story_to_page">איך זה עובד</a><button id="again">לראות שוב</button><p>סיפור להמחשה. השירות עצמו הוא אב־טיפוס, ומתחיל בנתניה.</p></div>
 </div>
@@ -262,35 +268,37 @@ function send(){ // the listing goes up into her window
 
 const WIN=[50,335,200,140];
 const SCENES=[
- {ms:6800,cam:[-150,190,700,830,.27,1],start(){return[[500,line('מרים מוכרת את הדירה שלה.')],[3300,line('היא לא ממלאת טפסים.')]]}},
- {ms:8200,cam:[...WIN,.42,.86],start(){say.innerHTML=speech('מרים מספרת',MIRIAM);return[[1300,cls('mtalk')],...talkBeats(1400,480),[7000,cls('mtalk',false)]]}},
+ {ms:6300,cam:[-150,190,700,830,.27,1],start(){return[[500,line('מרים מוכרת את הדירה שלה.')],[3300,line('בלי מתווך, ובלי טפסים.')]]}},
+ {ms:7800,cam:[...WIN,.42,.86],start(){say.innerHTML=speech('מרים מספרת',MIRIAM);return[[1300,cls('mtalk')],...talkBeats(1400,480),[7000,cls('mtalk',false)]]}},
  {ms:11800,cam:[...WIN,.33,.6],start(){
    say.innerHTML=speech('מרים מספרת',MIRIAM);say.querySelectorAll('.w').forEach(e=>e.classList.add('s'));card.innerHTML=CARD;
    return[[200,()=>card.classList.add('up')],[1100,fly('rooms')],[1900,fly('floor')],[2700,fly('sun')],[3500,fly('sea')],
     [5400,()=>{say.innerHTML='<p class="speech on"><span class="who">האתר שואל רק מה שחסר</span>כמה תרצי לבקש?</p>'}],
     [7200,()=>{say.insertAdjacentHTML('beforeend','<p class="speech on" style="margin-top:14px"><span class="who">מרים</span><span class="w f s" data-k="price">שני מיליון ושמונה מאות אלף</span></p>');stage.classList.add('mtalk')}],
     [9000,()=>{stage.classList.remove('mtalk');fly('price')()}]]}},
- {ms:7400,cam:[...WIN,.33,.6],start(){
+ {ms:6800,cam:[...WIN,.33,.6],start(){
    card.innerHTML=CARD+'<span id="ok">מאשרת</span>';fill();card.classList.add('up');
    return[[200,line('היא קוראת ומאשרת.')],[2200,()=>$('ok').classList.add('hit')],[2900,send],[3800,cls('flash')],[4000,line('רק עכשיו המודעה עולה.')]]},cam2:[4200,[-150,190,700,830,.27,1]]},
- {ms:11800,cam:[-690,700,280,310,.42,.88],start(){return[[700,line('באותו ערב, על הטיילת, קלייר מחפשת בית.')],
+ {ms:10800,cam:[-690,700,280,310,.42,.88],start(){return[[700,line('באותו ערב, על הטיילת, קלייר מחפשת בית.')],
    [3900,()=>{say.innerHTML=speech('קלייר מדברת עם העוזר שלה','« Quatre pièces, du soleil le matin, et la mer. »','lang="fr" dir="ltr"')+'<p class="sub on">״ארבעה חדרים, שמש בבוקר, וים.״</p>';
      const el=[...say.querySelectorAll('.w')];stage.classList.add('ctalk');let i=0;extra=el.map((e,n)=>[4500+n*400,()=>e.classList.add('s')])}],
    [9300,cls('ctalk',false)]]}},
- {ms:11500,cam:[-30,240,1010,780,.36,.95],start(){
+ {ms:10800,cam:[-30,240,1010,780,.36,.95],start(){
    say.innerHTML='<div class="chips"></div>';const chip=t=>()=>say.firstChild.insertAdjacentHTML('beforeend',`<span class="on">${t}</span>`);
    const k=n=>cls('k'+n);
    return[[0,cls('city')],[2000,()=>{chip('ארבעה חדרים')();k(1)()}],[3700,()=>{chip('שמש בבוקר')();k(2)()}],[5400,()=>{chip('ים')();k(3)()}],[6600,()=>{line('נשארו חמש.')();k(4)()}],[8600,()=>{line('ואחת מהן היא בדיוק זה.')();k(5)()}]]}},
- {ms:9800,cam:[-690,700,280,310,.36,.68],start(){
+ {ms:8400,cam:[-690,700,280,310,.36,.68],start(){
    card.innerHTML='<div lang="fr" dir="ltr" style="text-align:left"><b>4 pièces, 3e étage</b><div class="row"><span>Soleil le matin</span><span>Vue mer</span></div><div class="price">₪2,800,000</div><p class="ask">La vendeuse n’a rien dit du parking.</p></div>';
    return[[300,line('התשובה מגיעה בצרפתית.')],[900,()=>card.classList.add('up')],[4300,line('גם מה שמרים לא סיפרה. כאן לא מנחשים.')]]}},
- {ms:10500,cam:[-700,280,1000,740,.42,1],start(){
+ {ms:9800,cam:[-700,280,1000,740,.47,1],start(){
    say.innerHTML='<div class="chat"></div>';const b=(c,n,t)=>()=>say.firstChild.insertAdjacentHTML('beforeend',`<p class="${c} on"><small>${n}</small>${t}</p>`);
-   return[[800,cls('arc')],[1900,b('cl','קלייר','אפשר לבוא לראות ביום ראשון?')],[5200,b('mi','מרים','בשמחה. תבואי בבוקר, בשביל השמש.')]]}},
- {ms:10500,cam:[-150,190,700,830,.27,1],start(){return[[0,cls('day')],[700,line('יום ראשון, בבוקר.')],[4300,cls('guest')],[6200,line('השמש באמת נכנסת למטבח.')]]},cam2:[2600,[...WIN,.4,.86]]},
- {ms:5200,cam:[-330,190,1000,830,.4,.76],start(){stage.classList.add('day','guest');return[[300,line('בלי טפסים.')],[1300,line('בלי מתווכים.')],[2300,line('אנשים שמדברים.')],[3300,()=>{$('end').hidden=false;$('foot').hidden=true;$('foot').style.display='none'}]]}},
+   return[[800,cls('arc')],[1900,b('cl','קלייר','אפשר לבוא לראות ביום ראשון?')],[4300,b('mi','מרים','בשמחה. תבואי בבוקר, בשביל השמש.')],[7000,line('ישר ביניהן. <mark>בלי מתווך.</mark>','big after')]]}},
+ {ms:9500,cam:[-150,190,700,830,.27,1],start(){return[[0,cls('day')],[700,line('יום ראשון, בבוקר.')],[4300,cls('guest')],[6200,line('השמש באמת נכנסת למטבח.')]]},cam2:[2600,[...WIN,.4,.86]]},
+ {ms:4300,cam:[-330,190,1000,830,.4,.76],start(){stage.classList.add('day','guest');return[[300,line('<mark>בלי מתווכים.</mark>')],[1300,line('בלי טפסים.')],[2300,line('אנשים שמדברים.')],[3300,()=>{$('end').hidden=false;$('foot').hidden=true;$('foot').style.display='none'}]]}},
 ];
 
+const PACE=1.43; // how much faster the film runs than the moments written above: about a minute in all
+const total=SCENES.reduce((a,s)=>a+s.ms,0);
 let n=-1,t=0,beats=[],extra=null,paused=false,last=0,from=null,camAt=0,target;
 $('bars').innerHTML=SCENES.map(()=>'<i></i>').join('');const bars=[...$('bars').children];
 const box=([x,y,w,h,top,bottom])=>{const H=innerHeight*(bottom-top),z=Math.min(innerWidth/w,H/h);return{x:x+w/2,y:y+h/2-(innerHeight*(top+bottom)/2-innerHeight/2)/z,z}};
@@ -310,9 +318,10 @@ function go(i){
 const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
 function step(d){
   if(!paused&&!calm){
-    t+=d;while(beats.length&&beats[0][0]<=t){beats.shift()[1]();if(extra){beats.push(...extra);beats.sort((a,b)=>a[0]-b[0]);extra=null}}
+    t+=d*PACE;while(beats.length&&beats[0][0]<=t){beats.shift()[1]();if(extra){beats.push(...extra);beats.sort((a,b)=>a[0]-b[0]);extra=null}}
   }
   const s=SCENES[n];bars[n].style.setProperty('--p',Math.min(1,t/s.ms));
+  if(!calm){const rest=Math.ceil((total-SCENES.slice(0,n).reduce((a,x)=>a+x.ms,0)-Math.min(t,s.ms))/PACE/1000),word=!$('end').hidden||rest<1?'':rest===1?'עוד שנייה':`עוד ${Math.min(60,rest)} שניות`;if($('left').textContent!==word)$('left').textContent=word}
   camAt+=d;const to=box(target),p=calm||!from?1:ease(Math.min(1,camAt/2300));
   if(p===1){cam=to;const drift=1+Math.min(camAt,14000)*.000004;if(!calm)cam.z*=drift}
   else{const a=from;const z=Math.exp(Math.log(a.z)+(Math.log(to.z)-Math.log(a.z))*p),q=Math.abs(to.z-a.z)<1e-6?p:(1/a.z-1/z)/(1/a.z-1/to.z);cam={x:a.x+(to.x-a.x)*q,y:a.y+(to.y-a.y)*q,z}}
