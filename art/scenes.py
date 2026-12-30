@@ -186,3 +186,59 @@ def cloud(seed,n=11,w=2.2):
     r=random.Random(seed); m=mat('#ffffff',1,0,.35)
     for i in range(n):
         t=(i+.5)/n*2-1; s=(1-abs(t)**2.2)*.62+.2; ball(s*r.uniform(.8,1.1),m,(t*w,r.uniform(-.3,.3),s*.35*r.uniform(.6,1.4)),(1.1,1,.85),.1,seed+i)
+def palm(x,y,s=1,seed=0,lean=.25):
+    P=[(x,y,0),(x+lean*.15*s,y,.6*s),(x+lean*.55*s,y,1.2*s),(x+lean*1.1*s,y,1.75*s)]; tube(P,.06*s,mat('#b07a5c',.8)); tx,ty,tz=P[-1]
+    for i in range(8):
+        a=i*math.pi/4+seed; L=.72*s; bm=bmesh.new(); N=10; R=[]
+        for k in range(N+1):
+            t=k/N; w=.13*s*math.sin(math.pi*min(1,t*.9+.1))**.7*(1-t*.55); d=t*L; z=.2*s*math.sin(t*2.1)-.42*s*t*t
+            R.append([bm.verts.new((math.cos(a)*d-math.sin(a)*q*w,math.sin(a)*d+math.cos(a)*q*w,z-.05*s*abs(q))) for q in(-1,0,1)])
+        for A,B in zip(R,R[1:]):
+            for j in(0,1): bm.faces.new((A[j],A[j+1],B[j+1],B[j]))
+        o=mesh(bm,mat('#4fae8c' if i%2 else '#5fbf95',.7),(tx,ty,tz-.03)); m=o.modifiers.new('s','SOLIDIFY'); m.thickness=.03*s
+    for i in range(3): ball(.06*s,mat('#c98a5e'),(tx+math.cos(i*2.1)*.07*s,ty-.05*s+math.sin(i*2.1)*.05*s,tz-.09*s),sub=3)
+def bubble(x,y,z,w,h,c,tail,rot=(0,0,0),dots='#ffffff'):
+    """A speech bubble with a tail to the left (-1) or right (1) and three dots."""
+    r=Matrix.LocRotScale(Vector((x,y,z)),__import__('mathutils').Euler(rot),None); at=lambda p:tuple(r@Vector(p))
+    box((w,.13,h),mat(c,.5),(x,y,z),rot,bevel=.064)
+    o=cyl(.12,.01,.26,mat(c,.5),at((tail*w*.27,0,-h/2-.05)),(math.pi+0,rot[1]-tail*.35,0),bevel=.01,seg=24); o.scale=(1,.5,1)
+    for i in(-1,0,1): ball(.05,mat(dots,.5),at((i*w*.22,-.068,0)),(1,.5,1),sub=3)
+def person(x,y,z,s,hair,top,skin,glasses=False,bun=False,turn=0):
+    H=mat(hair,.8); K=mat(skin,.6,0,.1); T=mat(top,.8); D=mat('#33241c',.4)
+    q=lambda dx,dy,dz:(x+(dx*math.cos(turn)-dy*math.sin(turn))*s,y+(dx*math.sin(turn)+dy*math.cos(turn))*s,z+dz*s)
+    ball(.25*s,T,q(0,0,.12),(1.1,.8,1.25),sub=4); cyl(.07*s,.07*s,.14*s,K,q(0,0,.44)); ball(.2*s,K,q(0,-.02,.62),(1,.95,1.04),sub=4)
+    ball(.218*s,H,q(0,.045,.665),(1.04,.95,1.0),sub=4)
+    if bun: ball(.1*s,H,q(.03,.05,.92),sub=3)
+    else:
+        for d in(-1,1): ball(.11*s,H,q(d*.165,.04,.46),(.8,.9,1.9),sub=3)
+    for d in(-1,1):
+        ball(.021*s,D,q(d*.07,-.208,.61),(1,.6,1.2),sub=2); ball(.035*s,mat('#f09a86',.8),q(d*.125,-.17,.545),(1,.5,.7),sub=2)
+        if glasses: tube([q(d*.07+math.cos(a*math.pi/8)*.052,-.222,.61+math.sin(a*math.pi/8)*.052) for a in range(16)],.008*s,D,True)
+    tube([q(math.cos(a)*.05,-.205,.535+math.sin(a)*.03) for a in[math.pi*(1+k/6) for k in range(7)]],.009*s,mat('#a8433a',.6))
+def dirot():
+    """Miriam and Claire at the open window, from the story in dirot/story/."""
+    island(12,2.05,1.6,'#a9e0b2')
+    W=mat('#fff6ea',.7); S=mat('#0f7f92',.5); w,d,x,y=1.95,.95,-.12,.3; f=y-d/2
+    # ground floor, with the logo's gate as its door
+    box((w,d,.66),W,(x,y,.36),bevel=.05); gate(x+.5,f-.01,.42,mat('#14a394',.42),mat('#ffdf7a',.4,1.2),.05,.1)
+    for dx in(-.62,-.12): box((.3,.05,.28),mat('#8fc7e8',.25),(x+dx,f,.42),bevel=.03); box((.38,.09,.04),W,(x+dx,f-.03,.26),bevel=.01)
+    # the open room
+    z0,h=.72,1.3; warm=mat('#ffc46b',.8,.16)
+    box((w,d+.1,.09),W,(x,y-.05,z0),bevel=.02); box((w,.07,h),warm,(x,y+d/2-.04,z0+h/2),bevel=.005)
+    for s in(-1,1): box((.1,d,h),W,(x+s*(w/2-.05),y,z0+h/2),bevel=.02); box((.02,d-.1,h-.1),warm,(x+s*(w/2-.11),y,z0+h/2),bevel=.002)
+    box((w+.16,d+.06,.13),S,(x,y,z0+h+.06),bevel=.04)
+    cyl(.008,.008,.2,mat('#123a4c'),(x+.05,y,z0+h-.08),bevel=0,seg=8); cyl(.15,.06,.13,mat('#f7758d',.6),(x+.05,y,z0+h-.22),bevel=.01); ball(.055,mat('#fff1b8',.4,4),(x+.05,y,z0+h-.29),sub=3)
+    l=bpy.data.lights.new('p','POINT'); l.energy=24; l.color=lin('#ffd08a')[:3]; l.shadow_soft_size=.25; o=bpy.data.objects.new('p',l); o.location=(x+.05,f+.12,z0+h-.25); bpy.context.scene.collection.objects.link(o)
+    person(x-.42,y-.02,z0+.17,1.0,'#dfe5ea','#14a394','#f0bd98',True,True,.22); person(x+.42,y-.02,z0+.17,1.0,'#5a3226','#ff8a6b','#f6cba8',turn=-.22)
+    box((1.3,.3,.05),mat('#c98a5e'),(x,f+.12,z0+.26),bevel=.015)
+    for s in(-1,1): cyl(.05,.065,.12,mat('#ffffff',.4),(x+s*.17,f+.1,z0+.345),bevel=.008)
+    # flowers along the balcony
+    box((w-.24,.14,.12),mat('#e58a5f'),(x,f-.1,z0+.08),bevel=.025); r=random.Random(2)
+    for i in range(15): ball(.055,mat(['#ff8fa3','#ffb65c','#fff1df','#5fb79c'][i%4],.7),(x-.8+i*.114,f-.12+r.uniform(-.02,.02),z0+.17+r.uniform(0,.03)),sub=2)
+    tree(x-.55,y+.1,.42,'#5fb79c',seed=9,z=z0+h+.12)
+    # what they said to each other
+    bubble(1.42,.1,2.3,.78,.46,'#ff8a6b',-1,(0,-.1,-.1)); bubble(-1.42,.1,2.62,.72,.44,'#14a394',1,(0,.1,.1)); bubble(.62,.2,2.86,.5,.32,'#ffcf5c',-1,(0,.05,0),'#123a4c')
+    palm(1.32,.3,.92,.3,.3); cone_tree(-1.55,.15,.7,'#5fb79c')
+    for i,(a,b) in enumerate(((.38,-.42),(.44,-.68),(.36,-.94),(.44,-1.2))): cyl(.15,.14,.05,mat('#fff1df'),(a,b,.03),bevel=.02)
+    shroom(-1.2,-.62,.9); shroom(-1.02,-.76,.6,'#ffb65c'); stone(1.2,-.65,.12,3); stone(1.36,-.55,.08,6)
+    sprinkle(6,12,1.95,1.45,[(x,y,1.12),(.4,-.8,.35),(1.4,.25,.25),(-1.55,.15,.25),(-1.1,-.7,.3),(1.27,-.6,.25)])
