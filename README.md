@@ -1,6 +1,6 @@
 # shaarhq.com
 
-A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are six islands for things already built. The first opens the story in `dirot/story/`, and the time cube's opens its own page. Static files, served by GitHub Pages from the root of `main`.
+A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are seven islands for things already built. The first opens the story in `dirot/story/`, the time cube's opens its own page, and the car opens https://cars.shaarhq.com (code in asafshaar/dirot-netanya). Static files, served by GitHub Pages from the root of `main`.
 
 - `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
@@ -18,7 +18,7 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses. To stop counting a device of your own, open https://shaarhq.com/?count=no on it once (`?count=yes` undoes it). This covers these pages and The time cube
 - `robots.txt`, `sitemap.xml`: for search engines. Add each new page to the sitemap
 
-To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places six islands as three and three; adjust the `.isles` columns in `index.html` when the number changes.
+To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places seven islands as three, three and one in the middle; adjust the `.isles` columns in `index.html` when the number changes.
 
 The earlier gate page is in the history, at commit `66d0d31`.
 

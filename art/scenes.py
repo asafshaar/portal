@@ -242,3 +242,45 @@ def dirot():
     for i,(a,b) in enumerate(((.38,-.42),(.44,-.68),(.36,-.94),(.44,-1.2))): cyl(.15,.14,.05,mat('#fff1df'),(a,b,.03),bevel=.02)
     shroom(-1.2,-.62,.9); shroom(-1.02,-.76,.6,'#ffb65c'); stone(1.2,-.65,.12,3); stone(1.36,-.55,.08,6)
     sprinkle(6,12,1.95,1.45,[(x,y,1.12),(.4,-.8,.35),(1.4,.25,.25),(-1.55,.15,.25),(-1.1,-.7,.3),(1.27,-.6,.25)])
+def profile(p,d,m,loc=(0,0,0),bevel=.08):
+    """A side view, drawn as points (x,z), made d deep."""
+    bm=bmesh.new(); f=bm.faces.new([bm.verts.new((u,-d/2,v)) for u,v in p])
+    e=bmesh.ops.extrude_face_region(bm,geom=[f]); bmesh.ops.translate(bm,vec=(0,d,0),verts=[v for v in e['geom'] if isinstance(v,bmesh.types.BMVert)]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
+    return mesh(bm,m,loc,bevel=bevel)
+def car():
+    """A small round car around (0,0,0), its nose to the left. The plates are blank: a real one is private."""
+    B=mat('#ff8a6b',.35); C=mat('#fff4e6',.5); G=mat('#9fd8f0',.15); D=mat('#33404a',.6); L=mat('#fff1b8',.3,1.6)
+    profile([(-1.2,.24),(-1.22,.5),(-1.1,.66),(-.62,.74),(1.02,.76),(1.2,.62),(1.2,.24)],1.12,B,bevel=.11)
+    profile([(-.68,.68),(-.3,1.2),(.62,1.22),(1.0,.68)],.98,C,bevel=.1)
+    for s in(-1,1):
+        profile([(-.5,.76),(-.24,1.1),(.1,1.1),(.1,.76)],.03,G,(0,s*.49,0),.012); profile([(.19,.76),(.19,1.1),(.56,1.1),(.8,.76)],.03,G,(0,s*.49,0),.012)
+        for x in(-.7,.74):
+            cyl(.27,.27,.2,D,(x,s*.5,.27),(math.pi/2,0,0),bevel=.05); cyl(.14,.14,.05,C,(x,s*.61,.27),(math.pi/2,0,0),bevel=.015); ball(.045,mat('#ffcf5c',.4),(x,s*.64,.27),sub=3)
+        box((.13,.03,.035),C,(.02,s*.57,.62),bevel=.012); ball(.07,B,(-.55,s*.6,.84),(1,.8,1),sub=3)
+        ball(.12,L,(-1.17,s*.36,.54),(.5,1,1),sub=3); ball(.075,mat('#f2607d',.4,.4),(1.19,s*.4,.55),(.4,1,1.1),sub=3)
+    o=box((.02,.8,.36),G,(-.5,0,.96),(0,math.radians(36),0),bevel=.01)
+    box((.09,.98,.09),C,(-1.22,0,.31),bevel=.035); box((.09,.98,.09),C,(1.21,0,.31),bevel=.035)
+    box((.03,.42,.13),mat('#ffcf5c',.5),(-1.265,0,.34),bevel=.012)
+    for y in(-.3,.3): box((.95,.035,.035),D,(.17,y,1.27),bevel=.012)
+    box((.56,.52,.24),mat('#c98a5e',.7),(.32,0,1.41),bevel=.05); box((.58,.06,.26),mat('#14a394',.6),(.32,0,1.41),bevel=.02); ball(.15,mat('#f7758d',.6),(-.13,.05,1.42),sub=4)
+def cars():
+    """A car for sale by its owner, its key on the way to someone new."""
+    island(19,2.1,1.6,'#a9e0b2')
+    # the road runs across the island
+    bm=bmesh.new(); N=24; R=[]
+    for i in range(N+1):
+        x=-1.86+3.72*i/N; y=-.42+.1*math.sin(x*1.3); w=.5*min(1,(1-abs(x)/2.02)*4+.25); R.append([bm.verts.new((x,y+s*w,.028)) for s in(-1,1)])
+    for a,b in zip(R,R[1:]): bm.faces.new((a[0],b[0],b[1],a[1]))
+    o=mesh(bm,mat('#7f8fa6',.9)); k=o.modifiers.new('s','SOLIDIFY'); k.thickness=.05
+    for x in(-1.35,-.75,-.15,.45,1.05): box((.3,.05,.02),mat('#fff6ea'),(x,-.68+.1*math.sin(x*1.3),.045),bevel=.008)
+    old=set(bpy.context.scene.objects); car(); e=bpy.data.objects.new('car',None); bpy.context.scene.collection.objects.link(e)
+    for o in set(bpy.context.scene.objects)-old-{e}: o.parent=e
+    e.location=(0,-.1,.05); e.rotation_euler=(0,0,math.radians(24)); e.scale=(1.12,)*3
+    # the key, with the logo's gate on its tag
+    K=mat('#ffc24a',.3,.12); kx,ky,kz=-1.12,.1,2.42
+    tube([(kx+math.cos(a*math.pi/12)*.22,ky,kz+math.sin(a*math.pi/12)*.22) for a in range(24)],.07,K,True); tube([(kx+.2,ky,kz-.1),(kx+.5,ky,kz-.27),(kx+.82,ky,kz-.45)],.06,K)
+    for t in(.62,.78): box((.07,.09,.2),K,(kx+t-.05,ky,kz-.47*t-.13),(0,.5,0),bevel=.015)
+    bubble(1.35,.15,2.5,.8,.48,'#14a394',-1,(0,-.1,-.1)); bubble(.45,.25,2.92,.56,.35,'#ffcf5c',1,(0,.06,0),'#123a4c')
+    tree(-1.45,.55,1.05,'#ff9fb2',seed=4); cone_tree(1.5,.55,1.0,'#3fa39a'); cone_tree(1.18,.85,.7,'#5fb79c')
+    shroom(1.25,-1.02,.8); stone(-1.1,-1.08,.11,3); stone(-.95,-1.16,.07,6)
+    sprinkle(8,13,2.0,1.5,[(0,-.4,.0)]+[(x/4,-.42,.66) for x in range(-8,9)]+[(0,.35,1.0),(1.3,.65,.45),(-1.45,.55,.25),(1.25,-1.02,.2)])
