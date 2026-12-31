@@ -3,6 +3,7 @@
 A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are seven islands for things already built. The first opens the story in `dirot/story/`, the time cube's opens its own page, and the car opens https://cars.shaarhq.com (code in asafshaar/dirot-netanya). Static files, served by GitHub Pages from the root of `main`.
 
 - `index.html`: the page in English, and `he/index.html` in Hebrew. Both share `dream/home.css` and `dream/home.js`; a change of words goes in both. Plain HTML, CSS and a little JavaScript, no build step
+- `dream/share.js`: the Share button of each island. Each button carries its own words in `data-text`; a share is counted as `project_shared`
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
 - `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow fonttools brotli`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
 - `logo.svg`, `logo-light.svg` (for dark backgrounds), `favicon.svg`, `apple-touch-icon.png`: the logo, a gate with a small glowing door (שער). The gate on the island is the same shape, `gate()` in `art/lib.py`
