@@ -87,7 +87,7 @@ const WORDS={
   e3:'People, talking.',
   missing:'The site asks only what is missing',
   much:'How much would you like to ask?',
-  sum:'Two million, eight hundred thousand',
+  sum:'Two point eight million',
   ok:'Approve',
   means:'“Four rooms, morning sun, and the sea.”',
   d1:'4-room apartment',
