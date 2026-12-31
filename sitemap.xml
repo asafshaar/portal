@@ -41,6 +41,15 @@
   </url>
   <url>
     <loc>https://shaarhq.com/dirot/story/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/dirot/story/en/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/dirot/story/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/dirot/story/en/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/dirot/story/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/dirot/story/en/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/dirot/story/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/dirot/story/en/"/>
   </url>
   <url>
     <loc>https://shaarhq.com/cars/story/</loc>
