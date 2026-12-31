@@ -1,0 +1,56 @@
+@font-face{font-family:"Bricolage Grotesque";src:url(bricolage-grotesque.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Rubik;src:url(../dream/rubik-hebrew.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#2f5bea;color:#fff;font:500 1.25rem/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:48px clamp(20px,4.4vw,52px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:44px;min-height:min(100vh,760px)}
+.lead{display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.875rem;font-weight:700;letter-spacing:-.4px}
+h1{margin:0;font-size:clamp(3.1rem,8.2vw,6.125rem);line-height:.94;font-weight:800;letter-spacing:-.036em}
+h1 em{font-style:normal;color:#ffd84d}
+.lead p{margin:0;font-size:1.5625rem;line-height:1.25;max-width:500px}
+.route{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.route>li{border-radius:20px;padding:18px 22px;background:#2348c6}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.row b{font-size:1.75rem;line-height:1.2;font-weight:700}
+.route .failed{background:none;border:3px dashed #b9c8fb}
+.failed b{text-decoration:line-through;text-decoration-thickness:3px}
+.route .sent{background:#fff;color:#151a24;padding:22px 24px;display:flex;flex-direction:column;gap:14px}
+.read{display:flex;align-items:center;gap:8px;font-weight:700;color:#2f5bea}
+.msg,.reply{margin:0;font-size:1.5rem;line-height:1.22;max-width:300px}
+.msg{align-self:flex-start;background:#e8eeff;border-radius:4px 18px 18px 18px;padding:14px 18px}
+.reply{align-self:flex-end;background:#ffd84d;border-radius:18px 4px 18px 18px;padding:12px 18px}
+.more{background:#fff;color:#151a24}
+.more .wrap{padding-block:72px}
+.more p{margin:0;max-width:34em;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.4}
+.more p+p{margin-top:1em}
+.pitch{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.button{display:inline-block;border:0;border-radius:999px;background:#ffd84d;color:#151a24;padding:15px 28px;font:700 1.375rem/1.2 "Bricolage Grotesque",Rubik,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.button:hover{background:#ffe27a}
+.button:disabled{opacity:.7;cursor:default}
+.ask{padding-block:72px 40px}
+h2{margin:0;font-size:clamp(2.25rem,5vw,3.5rem);line-height:1;font-weight:800;letter-spacing:-.03em}
+.intro{margin:16px 0 32px;font-size:1.5rem;line-height:1.25}
+form{display:grid;gap:20px;max-width:600px;justify-items:start}
+form[hidden]{display:none}
+.field{display:grid;gap:8px;width:100%}
+label{font-size:1.125rem;font-weight:700}
+input,textarea{width:100%;border:0;border-radius:14px;padding:14px 16px;background:#fff;color:#151a24;font:inherit;line-height:1.3}
+textarea{resize:vertical}
+.trap{position:absolute;inset-inline-start:-9999px}
+.error{margin:0;color:#ffd84d;font-weight:700}
+.error:empty{display:none}
+.note{margin:0;font-size:1.0625rem}
+#thanks{display:none;margin:0;font-size:1.75rem;line-height:1.25;font-weight:700;color:#ffd84d;outline:0}
+#thanks:target{display:block}
+footer a{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ffd84d;outline-offset:4px}
+@media (max-width:1179px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.route{max-width:600px}.lead p{font-size:1.375rem}}
+@media (max-width:420px){.row b{font-size:1.5rem}.row{font-size:1.0625rem}.msg,.reply{font-size:1.25rem}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.lang{color:#fff;font-size:1.125rem;padding:8px 0;text-underline-offset:4px}
+:lang(he){font-family:"Bricolage Grotesque",Rubik,system-ui,sans-serif}
+:lang(he) :is(h1,h2){letter-spacing:0;line-height:1.05}
+[dir=rtl] .msg{border-radius:18px 4px 18px 18px}
+[dir=rtl] .reply{border-radius:4px 18px 18px 18px}

@@ -2,11 +2,11 @@
 
 A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are seven islands for things already built. The first opens the story in `dirot/story/`, the time cube's opens its own page, and the car opens https://cars.shaarhq.com (code in asafshaar/dirot-netanya). Static files, served by GitHub Pages from the root of `main`.
 
-- `index.html`: the page. Plain HTML, CSS and a little JavaScript, no build step
+- `index.html`: the page in English, and `he/index.html` in Hebrew. Both share `dream/home.css` and `dream/home.js`; a change of words goes in both. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/`: pictures and fonts. `wish0.webp` to `wish8.webp` are the stages of the growing island
 - `art/`: the Blender scenes behind the pictures (Python). To change them: `pip install bpy pillow fonttools brotli`, `mkdir -p art/build`, `python art/full.py`, then `python art/out.py`
 - `logo.svg`, `logo-light.svg` (for dark backgrounds), `favicon.svg`, `apple-touch-icon.png`: the logo, a gate with a small glowing door (שער). The gate on the island is the same shape, `gate()` in `art/lib.py`
-- `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ (Bricolage Grotesque, SIL Open Font License)
+- `notify-hub/`: the Notify Hub page, https://shaarhq.com/notify-hub/ in English and `he/` in Hebrew, sharing `page.css` and `page.js` (Bricolage Grotesque, SIL Open Font License)
 - `time-cube/`: the page about The time cube, https://shaarhq.com/time-cube/ in English and `he/` in Hebrew. The two pages share `page.css` and `page.js`; a change of words goes in both. The app itself is in asafshaar/nexus, and the look of the cube is copied from there. `icon.svg` is the app's icon: the shaarhq gate on one side of the cube
 - `dirot/`: the page about apartments sold straight by their owners, https://shaarhq.com/dirot/, in Hebrew. It is reached from the story, which the first island opens. Both pages are open to search engines, like the site itself. The site itself is in asafshaar/dirot-netanya. It is a notice board: never call it brokerage (תיווך)
 - `films/`: films that the apartments site plays on its welcome page, and `dirot-mail.png`, the picture in its sign-in letter. Keep their names, because dirot.shaarhq.com points to them
@@ -18,7 +18,7 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses. To stop counting a device of your own, open https://shaarhq.com/?count=no on it once (`?count=yes` undoes it). This covers these pages and The time cube
 - `robots.txt`, `sitemap.xml`: for search engines. Add each new page to the sitemap
 
-To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list. The wide layout places seven islands as three, three and one in the middle; adjust the `.isles` columns in `index.html` when the number changes.
+To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list, in both languages. The wide layout places seven islands as three, three and one in the middle; adjust the `.isles` columns in `dream/home.css` when the number changes.
 
 The earlier gate page is in the history, at commit `66d0d31`.
 

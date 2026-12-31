@@ -2,6 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://shaarhq.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/"/>
   </url>
   <url>
     <loc>https://shaarhq.com/time-cube/</loc>
@@ -17,6 +26,15 @@
   </url>
   <url>
     <loc>https://shaarhq.com/notify-hub/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/notify-hub/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/notify-hub/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/notify-hub/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/notify-hub/he/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/notify-hub/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/notify-hub/he/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/notify-hub/"/>
   </url>
   <url>
     <loc>https://shaarhq.com/dirot/</loc>
