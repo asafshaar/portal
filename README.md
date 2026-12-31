@@ -21,7 +21,9 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses. To stop counting a device of your own, open https://shaarhq.com/?count=no on it once (`?count=yes` undoes it). This covers these pages and The time cube
 - `robots.txt`, `sitemap.xml`: for search engines. Add each new page to the sitemap
 
-Every film is made in Hebrew and in English from the start: one `film.js`, with all of its words in `WORDS`, and a small page for each language.
+Every film is made in Hebrew and in English from the start: one `film.js`, with all of its words in `WORDS`, and a small page for each language. When Asaf asks for a film, it can also have narration (2026-12-31). It is off until the viewer turns it on, and speaks the language of the page.
+
+To give a film narration: load `films/voice.js` before `film.js`, add `voice` (the name of the button) and `spoken` (one text for each scene) to each language in `WORDS`, and copy the lines with `teller` and the `#voice` button from `tov/story/`. The voice is the one in the viewer's own device, so nothing is stored. With no voice in that language the button does not show, and voices differ between devices. The film waits for the end of each sentence. A film without big words on the screen also passes `captions`, an empty element: the same `spoken` texts are written there one sentence at a time, with the voice or without it. A film saved as a file (mp4) needs a recording instead.
 
 To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list, in both languages. The wide layout places eight islands as three, three and two in the middle; adjust the `.isles` columns in `dream/home.css` when the number changes.
 
