@@ -1,6 +1,6 @@
 # shaarhq.com
 
-A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are seven islands for things already built. The first opens the story in `dirot/story/`, the time cube's opens its own page, and the car opens https://cars.shaarhq.com (code in asafshaar/dirot-netanya). Static files, served by GitHub Pages from the root of `main`.
+A small dream-world portfolio. The visitor types a wish and an empty floating island fills up; below it are eight islands for things already built. The first opens the story in `dirot/story/`, the time cube's opens its own page, and the car opens https://cars.shaarhq.com (code in asafshaar/dirot-netanya). Static files, served by GitHub Pages from the root of `main`.
 
 - `index.html`: the page in English, and `he/index.html` in Hebrew. Both share `dream/home.css` and `dream/home.js`; a change of words goes in both. Plain HTML, CSS and a little JavaScript, no build step
 - `dream/share.js`: the Share button of each island. Each button carries its own words in `data-text`; a share is counted as `project_shared`
@@ -13,6 +13,7 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `films/`: films that the apartments site plays on its welcome page, and `cars-he.mp4` and `cars-en.mp4`, the cars film as files for the cars site and for sending, and `dirot-mail.png`, the picture in its sign-in letter. Keep their names, because dirot.shaarhq.com points to them
 - `dirot/story/`: a film of one minute, drawn in the page: Miriam tells about her apartment and Claire finds it. It is one film, `film.js`, and only the words at its top change with the language: the page itself is Hebrew and `en/` is English. Each scene is one entry in `SCENES`
 - `cars/story/`: a film of about a minute for https://cars.shaarhq.com, on the same engine. It is one film, `film.js`, and only the words at its top change with the language: the page itself is Hebrew and `en/` is English. It tells: Naomi sells her little red car in a chat, by its licence plate, and Itai finds it. The plate is made up: no real one begins with 0. The car island on both home pages opens it, and so does a first visit to the cars site (`story` in asafshaar/dirot-netanya, `src/cars/index.js`). Its links back carry `story=seen`; keep that
+- `tov/story/`: a film of about a minute for https://tov.shaarhq.com (code in asafshaar/kaplan), on the same engine, in Hebrew and in `en/`. It tells: the afternoon prayer is one short, Eliyahu reports it in a sentence, and Daniel sees it on the map and runs. It keeps that site's own rules: a full minyan is shown with no number, a protest is "unconfirmed", and nobody is seen on the map. Its island opens it on both home pages
 - `dirot/who-pays/`: a second film on the same engine: which customers pay the large apartment sites, one lit window for each percent of income. Not linked from any page, `noindex` and out of the sitemap. Every number has its source on the last screen; check them again before sharing it in another year
 - `dirot/comic/`: a comic about searching for an apartment, before and now, with the people of the film. Linked from `dirot/`; `noindex` and out of the sitemap too
 - `worker/notify-hub-site.js`: Cloudflare Worker `notify-hub-site` on notifyhub.shaarhq.com. It redirects to the Notify Hub page and saves three forms (the wish on the home page, the Notify Hub contact form and the wishes from The time cube) in the D1 database `notify-hub-leads`. Pushing here does not deploy it.
@@ -20,7 +21,9 @@ A small dream-world portfolio. The visitor types a wish and an empty floating is
 - `stats.js` with `vendor/posthog.js`: counts visits with PostHog on every page. Each page names itself with `data-app`; keep the "We count visits" line on the page. Mark a link with `data-count` to count its presses. To stop counting a device of your own, open https://shaarhq.com/?count=no on it once (`?count=yes` undoes it). This covers these pages and The time cube
 - `robots.txt`, `sitemap.xml`: for search engines. Add each new page to the sitemap
 
-To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list, in both languages. The wide layout places seven islands as three, three and one in the middle; adjust the `.isles` columns in `dream/home.css` when the number changes.
+Every film is made in Hebrew and in English from the start: one `film.js`, with all of its words in `WORDS`, and a small page for each language.
+
+To add a project, copy one of the `<li>` blocks in the "Some wishes already came true" list, in both languages. The wide layout places eight islands as three, three and two in the middle; adjust the `.isles` columns in `dream/home.css` when the number changes.
 
 The earlier gate page is in the history, at commit `66d0d31`.
 

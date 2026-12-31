@@ -284,3 +284,34 @@ def cars():
     tree(-1.45,.55,1.05,'#ff9fb2',seed=4); cone_tree(1.5,.55,1.0,'#3fa39a'); cone_tree(1.18,.85,.7,'#5fb79c')
     shroom(1.25,-1.02,.8); stone(-1.1,-1.08,.11,3); stone(-.95,-1.16,.07,6)
     sprinkle(8,13,2.0,1.5,[(0,-.4,.0)]+[(x/4,-.42,.66) for x in range(-8,9)]+[(0,.35,1.0),(1.3,.65,.45),(-1.45,.55,.25),(1.25,-1.02,.2)])
+def pin(x,y,z,s,colors,depth=.3,turn=0,door=True):
+    """The map pin of tov.shaarhq.com, standing on its tip: drops inside each other, and the gate in the middle (see src/logo.txt there)."""
+    old=set(bpy.context.scene.objects)
+    def drop(r,tip,c,y0,d):
+        a=math.acos(max(-1,min(1,r/tip))); N=48; A=-math.pi/2+a; P=[(math.cos(A+(2*math.pi-2*a)*i/N)*r,1.55+math.sin(A+(2*math.pi-2*a)*i/N)*r) for i in range(N+1)]+[(-.05,1.55-tip+.04),(.05,1.55-tip+.04)]
+        profile(P,d,c,(0,y0,0),.03)
+    k=[mat(c,.42) for c in colors]
+    drop(.86,1.55,k[0],0,depth); drop(.68,1.2,k[1],-.05,depth); drop(.5,.88,k[2],-.1,depth)
+    if door: arch(0,-.13,1.16,.34,0,.74,depth,mat('#fffaf3',.5),.03); arch(0,-.17,1.16,.165,0,.44,depth,mat('#ff6b4a',.5,.35),.025)
+    e=bpy.data.objects.new('pin',None); bpy.context.scene.collection.objects.link(e)
+    for o in set(bpy.context.scene.objects)-old-{e}: o.parent=e
+    e.location=(x,y,z); e.rotation_euler=(0,0,turn); e.scale=(s,)*3
+def here():
+    """What is happening here: a map spread on the grass, the site's pin on it, and people coming."""
+    island(23,2.1,1.65,'#a9e0b2')
+    # the map, folded in four, a little above the grass
+    old=set(bpy.context.scene.objects); W=mat('#fff6e6',.8)
+    for i,(a,c) in enumerate(((-.13,'#fff6e6'),(.13,'#f6ecd8'),(-.13,'#fff6e6'),(.13,'#f6ecd8'))):
+        box((.66,1.36,.03),mat(c,.8),(-.97+i*.645,0,.09),(0,a,0),bevel=.006)
+    z=.135
+    for p,c,r in(([(-1.2,.3,z),(-.6,.18,z),(0,.34,z),(.6,.2,z),(1.2,.36,z)],'#ffc24a',.04),([(-1.2,-.36,z),(-.5,-.3,z),(.1,-.42,z),(1.2,-.3,z)],'#9fc9e8',.055),([(-.62,-.62,z),(-.55,0,z),(-.7,.62,z)],'#e8a78f',.028),([(.5,-.62,z),(.62,0,z),(.5,.62,z)],'#e8a78f',.028)): tube(p,r,mat(c,.7))
+    for x,y in((-.9,-.02),(.95,-.02),(.2,-.05)): box((.3,.2,.02),mat('#bfe3b4',.8),(x,y,z),bevel=.008)
+    e=bpy.data.objects.new('map',None); bpy.context.scene.collection.objects.link(e)
+    for o in set(bpy.context.scene.objects)-old-{e}: o.parent=e
+    e.location=(-.02,.02,.02); e.rotation_euler=(.1,0,.1); e.scale=(1.08,)*3
+    pin(-.05,.12,.17,1.0,('#0f7f76','#14b8a6','#ffc24a'),turn=.12)
+    pin(1.3,.35,.5,.42,('#6741d9','#8f6fe8','#c3b0f5'),turn=-.2,door=False); pin(-1.42,.2,.62,.38,('#ff6b4a','#ff8f73','#ffc4b0'),turn=.25,door=False); pin(.98,.5,2.25,.3,('#2b8a5a','#4fb984','#a9e5c4'),turn=-.15,door=False)
+    # people on their way to it
+    person(-1.0,-.72,.18,.92,'#33404a','#8f7ae0','#e8b48c',turn=.45); person(.72,-.88,.18,.98,'#6b3a26','#ff8a6b','#f6cba8',True,turn=-.3); person(1.34,-.62,.18,.82,'#dfe5ea','#ffb65c','#f0bd98',bun=True,turn=-.55)
+    tree(-1.6,.55,.85,'#5fb79c',seed=3); cone_tree(1.62,.75,.8,'#3fa39a'); shroom(-.32,-1.12,.75); stone(.1,-1.2,.1,3); stone(.25,-1.12,.06,6)
+    sprinkle(14,12,1.95,1.5,[(0,0,1.35),(-1,-.72,.35),(.72,-.88,.35),(1.34,-.62,.32),(-.3,-1.1,.25),(.2,-1.15,.2),(-1.6,.55,.2),(1.62,.75,.2)])
