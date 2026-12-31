@@ -1,7 +1,9 @@
 /* One film for every language. The page that loads it says which one, with lang on <html>, and only the words here change.
    To add a language: a block of words here, and a page like en/index.html. */
 const WORDS={
- he:{back:'אחורה',
+ he:{voice:'קריינות',
+  spoken:['השמש עוד מעט שוקעת. ולתפילת מנחה חסר אחד.','אליהו מדווח: מנחה, חסר אחד. משפט אחד, מהמקום. בלי להתקין, ובלי להירשם.','והדיווח כבר על המפה.','שתי דקות משם, דניאל חוזר מהמכולת. הוא רואה: חסר אחד למנחה. אני בדרך!','הוא רץ. גם הבגט.','עשרה.','ועכשיו המפה אומרת רק: יש מניין. בלי שמות, ובלי מי.','וזה לא רק תפילות. יריד ספרים, הופעה ברחוב, הפגנה, כביש חסום. כל מה שקורה, ממי שנמצא שם.','הזמן עבר? הדיווח נמחק.','מחר באותה שעה? תלוי. כמה יהיו חסרים?','מה קורה כאן? משפט אחד. ומישהו בא.'],
+  back:'אחורה',
   next:'קדימה',
   badge:'בלי הרשמה',
   pause:'עצירה',
@@ -54,7 +56,9 @@ const WORDS={
   z2:'משפט אחד.',
   z3:'<mark>ומישהו בא.</mark>',
   left:n=>n===1?'עוד שנייה':`עוד ${n} שניות`},
- en:{back:'Back',
+ en:{voice:'Narration',
+  spoken:['The sun is about to set. Prayer needs ten. One is missing.','Eliyahu reports: afternoon prayer, one missing. One sentence, from the place. Nothing to install, no sign-up.','And it is on the map.','Two minutes away, Daniel is walking home with the groceries. He sees it: one missing for prayer. On my way!','He runs. So does the baguette.','Ten.','Now the map says only: they have ten. No names, no faces.','And it is not only prayers. A book fair, street music, a protest, a closed road. All from people who are there.','Time is up? The report is deleted.','Same time tomorrow? Depends. How many will be missing?','What is happening here? One sentence. And someone comes.'],
+  back:'Back',
   next:'Next',
   badge:'No sign-up',
   pause:'Pause',
@@ -139,7 +143,7 @@ document.body.insertAdjacentHTML('afterbegin',`<div id="stage">
 <button class="nav" id="back" aria-label="${T.back}"></button><button class="nav" id="next" aria-label="${T.next}"></button>
 <div id="bars" aria-hidden="true"></div>
 <div id="top"><b>${T.badge}</b><span id="left" role="timer" aria-live="off"></span></div>
-<div id="foot"><button id="pause">${T.pause}</button><a class="tongue" href="${T.otherAt}" lang="${T.otherCode}" hreflang="${T.otherCode}">${T.other}</a><a href="https://tov.shaarhq.com/" data-count="story_skipped">${T.skip}</a></div>
+<div id="foot"><button id="pause">${T.pause}</button><button id="voice" hidden aria-label="${T.voice}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mu" d="m17 9.5 5 5M22 9.5l-5 5"/></svg><span>${T.voice}</span></button><a class="tongue" href="${T.otherAt}" lang="${T.otherCode}" hreflang="${T.otherCode}">${T.other}</a><a href="https://tov.shaarhq.com/" data-count="story_skipped">${T.skip}</a></div>
 <div id="end" hidden><a href="https://tov.shaarhq.com/" data-count="story_to_page">${T.toSite}</a><button id="sh">${T.share}</button><button id="again">${T.again}</button><p>${T.about}</p></div>
 </div>`);
 /* A short film in one drawn world. Each scene says where the camera goes, what is on at its start, and what happens at which moment (at).
@@ -191,6 +195,8 @@ let n=-1,t=0,beats=[],extra=null,paused=false,last=0,from=null,camAt=0,target;
 $('bars').innerHTML=SCENES.map(()=>'<i></i>').join('');const bars=[...$('bars').children];
 const box=([x,y,w,h,top,bottom])=>{const H=innerHeight*(bottom-top),z=Math.min(innerWidth/w,H/h);return{x:x+w/2,y:y+h/2-(innerHeight*(top+bottom)/2-innerHeight/2)/z,z}};
 let cam=null;
+/* The narration: the words are in T.spoken, one text for each scene. Turning it on starts the scene again, so that words and picture begin together. */
+const teller=window.narrator?.({button:$('voice'),lang:LANG,texts:T.spoken,onturn:on=>{if(on){hold(false);go(n);window.shCount?.('story_voice')}}})??{on:()=>false,busy:()=>false,say(){},stop(){}};
 const view=()=>({x:cam.x-innerWidth/2/cam.z,y:cam.y-innerHeight/2/cam.z,w:innerWidth/cam.z,h:innerHeight/cam.z});
 const move=c=>{from=cam;target=c;camAt=0};
 function go(i){
@@ -200,28 +206,30 @@ function go(i){
   $('end').hidden=true;$('foot').hidden=false;$('foot').style.display='';
   const s=SCENES[i];move(s.cam);beats=s.start().sort((a,b)=>a[0]-b[0]);if(s.cam2)beats.push([s.cam2[0],()=>move(s.cam2[1])]);beats.sort((a,b)=>a[0]-b[0]);
   if(calm){while(beats.length){beats.shift()[1]();if(extra){beats.push(...extra);extra=null}}t=s.ms}
+  teller.say(i);
   bars.forEach((b,k)=>b.style.setProperty('--p',k<i?1:0));
   if(i===SCENES.length-1)window.shCount?.('story_finished');
 }
 const ease=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
 function step(d){
   if(!paused&&!calm){
-    t+=d*PACE;while(beats.length&&beats[0][0]<=t){beats.shift()[1]();if(extra){beats.push(...extra);beats.sort((a,b)=>a[0]-b[0]);extra=null}}
+    t+=d*(teller.on()?1.1:PACE);while(beats.length&&beats[0][0]<=t){beats.shift()[1]();if(extra){beats.push(...extra);beats.sort((a,b)=>a[0]-b[0]);extra=null}}
   }
   const s=SCENES[n];bars[n].style.setProperty('--p',Math.min(1,t/s.ms));
-  if(!calm){const rest=Math.ceil((total-SCENES.slice(0,n).reduce((a,x)=>a+x.ms,0)-Math.min(t,s.ms))/PACE/1000),word=!$('end').hidden||rest<1?'':T.left(rest);if($('left').textContent!==word)$('left').textContent=word}
+  if(!calm){const rest=Math.ceil((total-SCENES.slice(0,n).reduce((a,x)=>a+x.ms,0)-Math.min(t,s.ms))/PACE/1000),word=!$('end').hidden||rest<1||teller.on()?'':T.left(rest);if($('left').textContent!==word)$('left').textContent=word}
   camAt+=d;const to=box(target),p=calm||!from?1:ease(Math.min(1,camAt/2300));
   if(p===1){cam=to;const drift=1+Math.min(camAt,14000)*.000004;if(!calm)cam.z*=drift}
   else{const a=from;const z=Math.exp(Math.log(a.z)+(Math.log(to.z)-Math.log(a.z))*p),q=Math.abs(to.z-a.z)<1e-6?p:(1/a.z-1/z)/(1/a.z-1/to.z);cam={x:a.x+(to.x-a.x)*q,y:a.y+(to.y-a.y)*q,z}}
   const v=view();world.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
-  if(!paused&&!calm&&t>=s.ms&&n<SCENES.length-1)go(n+1);
+  if(!paused&&!calm&&t>=s.ms&&n<SCENES.length-1&&!teller.busy())go(n+1);
 }
 function frame(now){const d=Math.min(60,now-last);last=now;if(!window.manual)step(d);requestAnimationFrame(frame)}
-const hold=v=>{paused=v;$('pause').textContent=v?T.resume:T.pause};
-$('next').onclick=()=>{hold(false);go(n+1)};$('back').onclick=()=>{hold(false);go(t>2500||n===0?n:n-1)};
+const hold=v=>{if(v!==paused){if(v)teller.stop();else teller.say(n)}paused=v;$('pause').textContent=v?T.resume:T.pause};
+$('next').onclick=()=>{paused=false;hold(false);go(n+1)};$('back').onclick=()=>{paused=false;hold(false);go(t>2500||n===0?n:n-1)};
 /* A phone opens its own share window. A computer copies the link. */
 $('sh').onclick=async()=>{const url=location.href.split(/[?#]/)[0],text=T.shareText;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({text,url});else{await navigator.clipboard.writeText(text+' '+url);$('sh').textContent=T.copied;setTimeout(()=>{$('sh').textContent=T.share},2000)}window.shCount?.('story_shared')}catch(e){if(e.name!=='AbortError')prompt('',url)}};
 $('pause').onclick=()=>hold(!paused);$('again').onclick=()=>go(0);if(calm)$('pause').hidden=true;
 addEventListener('keydown',e=>{if(e.key===(RTL?'ArrowLeft':'ArrowRight'))$('next').click();else if(e.key===(RTL?'ArrowRight':'ArrowLeft'))$('back').click();else if(e.key===' '&&!e.target.closest('button,a')){e.preventDefault();hold(!paused)}});
 cam=box(SCENES[0].cam);cam.z*=.7;go(0);step(0);
+document.addEventListener('visibilitychange',()=>{if(paused||!teller.on())return;document.hidden?teller.stop():go(n)});
 requestAnimationFrame(x=>{last=x;frame(x)});

@@ -97,6 +97,7 @@ p{margin:0}
 .big.after{margin-top:.7em}.speech.after{margin-top:.5em}
 #foot{position:absolute;inset:auto 16px calc(18px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;color:#fff}
 #foot a,#foot button{font:500 1rem/1 Rubik,system-ui,sans-serif;color:#fff;background:#0b2239b3;border:0;border-radius:12px;min-height:46px;padding:0 18px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+#foot{gap:8px}#voice{gap:7px}#voice[hidden]{display:none!important}#voice svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#voice .wv,#voice[aria-pressed=true] .mu{display:none}#voice[aria-pressed=true] .wv{display:inline}#voice[aria-pressed=true]{background:#ffc75c;color:#083c4d}@media (max-width:520px){#foot a,#foot button{padding:0 13px}#voice span{display:none}}
 #foot :focus-visible,#end :focus-visible{outline:3px solid #ffc75c;outline-offset:3px}
 #end{position:absolute;inset:auto 0 calc(36px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding-inline:20px}
 #end[hidden]{display:none}
