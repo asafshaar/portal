@@ -44,5 +44,14 @@
   </url>
   <url>
     <loc>https://shaarhq.com/cars/story/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/cars/story/en/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/cars/story/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/cars/story/en/"/>
+  </url>
+  <url>
+    <loc>https://shaarhq.com/cars/story/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://shaarhq.com/cars/story/en/"/>
+    <xhtml:link rel="alternate" hreflang="he" href="https://shaarhq.com/cars/story/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://shaarhq.com/cars/story/en/"/>
   </url>
 </urlset>
